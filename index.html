@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Coleccionalo · Lo que buscabas</title>
+<meta name="description" content="Catálogo en línea de Coleccionalo, Riobamba, Ecuador. Funkos, cartas coleccionables selladas y accesorios con envíos a todo el país.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#0d0618;--card:#1a0d2e;--card2:#23123d;--line:#3a2160;
+  --tx:#f3ecff;--mut:#a995c9;--pu:#a855f7;--tq:#22e5d4;--wa:#25d366;--warn:#f59e0b;--err:#ef4444;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:radial-gradient(900px 500px at 10% -10%,#4b1d8a55,transparent),
+             radial-gradient(800px 500px at 100% 0,#0e7c7455,transparent),var(--bg);
+  color:var(--tx);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
+}
+
+/* Banner Directos y Promo */
+.live-bar{
+  background:linear-gradient(90deg,#2e1065,#0f3d3e,#2e1065);
+  border-bottom:1px solid var(--line);
+  padding:8px 16px;text-align:center;font-size:13px;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap
+}
+.live-dot{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#ef444422;border:1px solid #ef4444;color:#fca5a5;
+  padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px
+}
+.live-dot::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:#ef4444;
+  box-shadow:0 0 8px #ef4444;animation:pulse 1.5s infinite
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.live-bar b{color:var(--tq)}
+.promo-pill{
+  background:#22e5d422;border:1px solid var(--tq);color:var(--tq);
+  padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px
+}
+
+header{display:flex;align-items:center;gap:14px;padding:16px 20px;max-width:1100px;margin:auto;flex-wrap:wrap}
+.logo{height:56px;border-radius:12px;box-shadow:0 0 18px #22e5d455;object-fit:cover}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:14px;align-items:center}
+header a{color:var(--tq);text-decoration:none}
+
+.hero{text-align:center;padding:20px 20px 10px;max-width:800px;margin:auto}
+.hero h1{
+  font-size:clamp(28px,6vw,46px);margin:0 0 8px;
+  background:linear-gradient(90deg,var(--pu),var(--tq));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:var(--mut);margin:0}
+
+/* Controles: Buscador y Orden */
+.controls{
+  max-width:1100px;margin:18px auto 0;padding:0 20px;
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center
+}
+.search-box{flex:1;min-width:240px;max-width:520px;position:relative}
+.search-box input{
+  width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);
+  padding:11px 16px 11px 38px;border-radius:999px;font-size:15px;outline:none;transition:.2s
+}
+.search-box input:focus{border-color:var(--tq);box-shadow:0 0 14px #22e5d444}
+.search-box span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.7}
+.sort-select{
+  background:var(--card);border:1px solid var(--line);color:var(--tx);
+  padding:10px 16px;border-radius:999px;font-size:14px;outline:none;cursor:pointer
+}
+.sort-select:focus{border-color:var(--pu)}
+
+/* Pestañas */
+.tabs{display:flex;gap:10px;justify-content:center;padding:18px 20px;flex-wrap:wrap;max-width:1100px;margin:auto}
+.tabs button{
+  background:transparent;color:var(--tx);border:1px solid var(--line);
+  padding:8px 18px;border-radius:999px;cursor:pointer;font-size:15px;transition:.2s
+}
+.tabs button.on{border-color:var(--tq);box-shadow:0 0 12px #22e5d466;color:var(--tq);background:#22e5d411}
+.tabs .sub{flex-basis:100%;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.sub button{font-size:13px;padding:5px 14px;border-color:#5b3a99}
+.sub button.on{border-color:var(--pu);box-shadow:0 0 12px #a855f777;color:#d8b4fe;background:#a855f718}
+
+main{max-width:1100px;margin:auto;padding:0 20px 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column;position:relative
+}
+.card:hover{border-color:var(--pu);box-shadow:0 0 22px #a855f777;transform:translateY(-3px)}
+.card.sold-out{opacity:.65}
+.card .ph{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card img{max-width:100%;max-height:100%;object-fit:contain;transition:.25s}
+.card:hover .ph img{transform:scale(1.03)}
+.stock-badge{
+  position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:999px;z-index:2;letter-spacing:.3px
+}
+.stock-last{background:#1a0d2ee6;color:#fbbf24;border:1px solid #f59e0b;box-shadow:0 0 10px #f59e0b55}
+.stock-ok{background:#04220fe6;color:#4ade80;border:1px solid #22c55e}
+.stock-zero{background:#2a0808e6;color:#fca5a5;border:1px solid #ef4444}
+
+.card .b{padding:14px;display:flex;flex-direction:column;flex:1}
+.tags{margin-bottom:4px}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--tq);color:var(--tq);margin:0 5px 5px 0}
+.tag.p{border-color:var(--pu);color:#d8b4fe}
+.card h3{margin:4px 0 8px;font-size:16px;line-height:1.35}
+
+/* Selector de Presentación (Sobre / Caja) en Tarjeta y Modal */
+.var-pills{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.var-pill{
+  flex:1;min-width:95px;background:var(--card2);border:1px solid var(--line);color:var(--mut);
+  padding:5px 8px;border-radius:9px;font-size:11.5px;cursor:pointer;text-align:center;
+  transition:.18s;line-height:1.25
+}
+.var-pill b{display:block;color:var(--tx);font-size:12px}
+.var-pill.on{border-color:var(--tq);background:#22e5d416;color:var(--tq);box-shadow:0 0 10px #22e5d433}
+.var-pill.on b{color:var(--tq)}
+.var-pill:disabled{opacity:.45;cursor:not-allowed}
+
+.modal-vars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+.modal-var-btn{
+  background:var(--card2);border:1px solid var(--line);color:var(--tx);
+  padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;transition:.2s
+}
+.modal-var-btn .mv-title{display:block;font-weight:700;font-size:14px}
+.modal-var-btn .mv-sub{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.modal-var-btn.on{border-color:var(--tq);background:#22e5d418;box-shadow:0 0 14px #22e5d444}
+.modal-var-btn.on .mv-title{color:var(--tq)}
+.modal-var-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.price{font-size:23px;font-weight:700;color:var(--tq)}
+.btn-add{
+  background:var(--pu);color:#fff;border:0;padding:8px 12px;border-radius:10px;
+  font-weight:600;font-size:13px;cursor:pointer;transition:.2s
+}
+.btn-add:hover{background:#9333ea;box-shadow:0 0 12px #a855f788}
+.btn-add:disabled{background:#3a2160;color:var(--mut);cursor:not-allowed;box-shadow:none}
+.empty{text-align:center;color:var(--mut);padding:40px 20px;grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+
+/* Modal Producto */
+.ov{position:fixed;inset:0;background:#000d;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:30}
+.ov.on{display:flex}
+.modal{
+  background:var(--card);border:1px solid var(--pu);border-radius:18px;
+  max-width:920px;width:100%;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px;position:relative
+}
+@media(max-width:740px){.modal{grid-template-columns:1fr}}
+.x{position:absolute;right:14px;top:8px;background:none;border:0;color:var(--tx);font-size:30px;cursor:pointer;z-index:2;line-height:1}
+.main{
+  background:#fff;border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;
+  justify-content:center;position:relative;cursor:zoom-in;overflow:hidden
+}
+.main img{max-width:100%;max-height:100%;object-fit:contain}
+.zoom-hint{
+  position:absolute;bottom:10px;right:10px;background:#0d0618cc;color:var(--tx);
+  font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);pointer-events:none
+}
+.th{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.th img{width:58px;height:58px;object-fit:contain;border-radius:8px;border:2px solid transparent;cursor:pointer;background:#fff;flex:none}
+.th img.on{border-color:var(--tq)}
+.modal h2{margin:0 0 8px;font-size:22px;padding-right:24px}
+.modal ul{padding-left:18px;color:var(--mut);margin:12px 0}
+.modal li{margin:5px 0}
+.modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.wa{
+  display:block;text-align:center;background:var(--wa);color:#04220f;font-weight:700;
+  text-decoration:none;padding:13px;border-radius:12px;box-shadow:0 0 16px #25d36666
+}
+.btn-cart-modal{
+  width:100%;background:var(--card2);border:1px solid var(--tq);color:var(--tq);
+  font-weight:700;padding:12px;border-radius:12px;cursor:pointer;font-size:15px;transition:.2s
+}
+.btn-cart-modal:hover{background:#22e5d41a}
+.btn-cart-modal:disabled{opacity:.45;cursor:not-allowed}
+
+/* Lightbox Zoom */
+.zoom-ov{
+  position:fixed;inset:0;background:#05020af2;display:none;align-items:center;
+  justify-content:center;z-index:50;padding:20px;cursor:zoom-out
+}
+.zoom-ov.on{display:flex}
+.zoom-ov img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 0 30px #000}
+.zoom-close{
+  position:fixed;top:16px;right:20px;background:var(--card);border:1px solid var(--pu);
+  color:var(--tx);width:40px;height:40px;border-radius:50%;font-size:24px;cursor:pointer
+}
+
+/* Carrito Lateral */
+.cart-drawer{
+  position:fixed;top:0;right:-400px;width:100%;max-width:380px;height:100%;
+  background:var(--card);border-left:1px solid var(--pu);z-index:40;
+  display:flex;flex-direction:column;transition:right .28s ease;box-shadow:-10px 0 30px #000a
+}
+.cart-drawer.on{right:0}
+.cart-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{margin:0;color:var(--tq)}
+.shipping-promo{
+  padding:12px 20px;background:var(--card2);border-bottom:1px solid var(--line);font-size:13px
+}
+.shipping-promo p{margin:0 0 6px}
+.promo-bar{width:100%;height:7px;background:var(--bg);border-radius:999px;overflow:hidden}
+.promo-fill{height:100%;background:linear-gradient(90deg,var(--pu),var(--tq));width:0%;transition:width .3s ease}
+.cart-items{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.c-item{
+  display:flex;gap:12px;align-items:center;background:var(--card2);
+  border:1px solid var(--line);padding:10px;border-radius:12px
+}
+.c-item img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
+.c-info{flex:1;min-width:0}
+.c-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-info small{display:block;font-size:11px;color:#d8b4fe}
+.c-info span{color:var(--tq);font-weight:700;font-size:14px}
+.c-qty{display:flex;align-items:center;gap:6px}
+.c-qty button{
+  background:var(--bg);border:1px solid var(--line);color:var(--tx);
+  width:26px;height:26px;border-radius:6px;cursor:pointer;font-weight:700
+}
+.cart-foot{padding:16px 20px;border-top:1px solid var(--line);background:var(--bg)}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:4px}
+.cart-ship-note{font-size:12px;color:var(--mut);margin-bottom:12px;display:block}
+
+/* Botones Flotantes */
+.fab-group{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:10px;align-items:flex-end;z-index:20
+}
+.fab-cart{
+  background:linear-gradient(90deg,var(--pu),#7e22ce);color:#fff;border:1px solid #d8b4fe55;
+  font-weight:700;padding:12px 18px;border-radius:999px;cursor:pointer;
+  box-shadow:0 0 18px #a855f799;display:flex;align-items:center;gap:8px;font-size:15px
+}
+.fab{
+  background:var(--wa);color:#04220f;font-weight:700;text-decoration:none;
+  padding:12px 18px;border-radius:999px;box-shadow:0 0 18px #25d366aa;font-size:15px
+}
+
+.ship{max-width:1100px;margin:10px auto 0;padding:24px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ship div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.ship b{color:var(--tq)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 20px 90px}
+</style>
+</head>
+<body>
+
+<div class="live-bar">
+  <span class="live-dot">DIRECTOS EN VIVO</span>
+  <span><b>Lun & Mié (8PM - 10PM):</b> Funkos</span>
+  <span>·</span>
+  <span><b>Mar & Jue (8PM - 10PM):</b> Cartas Coleccionables</span>
+  <span class="promo-pill">🎄 Promo Diciembre: Envío GRATIS desde $100</span>
+</div>
+
+<header>
+  <img class="logo" src="img/logo.png" alt="Coleccionalo, lo que buscabas" onerror="this.style.display='none'">
+  <nav>
+    <a href="#envios">Envíos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Lo que buscabas, está aquí</h1>
+  <p>Funkos, producto sellado de cartas coleccionables (cajas y sobres sueltos), autos a escala y accesorios. Piezas originales con entrega en Riobamba y envíos a todo el Ecuador.</p>
+</section>
+
+<div class="controls">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="search" id="searchInput" placeholder="Buscar por colección, sobre, caja, personaje...">
+  </div>
+  <select class="sort-select" id="sortSelect" aria-label="Ordenar productos">
+    <option value="new">Ordenar: Más recientes</option>
+    <option value="asc">Precio: Menor a mayor</option>
+    <option value="desc">Precio: Mayor a menor</option>
+  </select>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<main><div class="grid" id="grid"></div></main>
+
+<section class="ship" id="envios">
+  <div><b>📍 Entrega en persona</b><br>En Riobamba, coordinamos por WhatsApp el punto y la hora.</div>
+  <div><b>📦 Envíos por Servientrega</b><br>A todo el país (coordinamos el costo en el chat). <b>¡Envío GRATIS en compras desde $100 USD durante diciembre!</b></div>
+  <div><b>✅ Producto original</b><br>Cada pieza sellada se describe tal como está. Pregúntanos por más fotos.</div>
+</section>
+
+<footer id="contacto">
+  © Coleccionalo · Riobamba, Ecuador · WhatsApp +593 97 883 3353<br>
+  Precios en dólares (USD). Las marcas y personajes pertenecen a sus respectivos dueños.
+</footer>
+
+<div class="fab-group">
+  <button class="fab-cart" id="openCartBtn" onclick="toggleCart(true)">🛒 Pedido (<span id="cartCount">0</span>)</button>
+  <a class="fab" id="fab" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+
+<!-- Modal Detalle Producto -->
+<div class="ov" id="ov" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- Lightbox Zoom -->
+<div class="zoom-ov" id="zoomOv" onclick="closeZoom()">
+  <button class="zoom-close" onclick="closeZoom()">×</button>
+  <img id="zoomImg" src="" alt="Vista ampliada">
+</div>
+
+<!-- Carrito Lateral -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>🛒 Tu Pedido</h3>
+    <button class="x" style="position:static;font-size:26px" onclick="toggleCart(false)">×</button>
+  </div>
+  <div class="shipping-promo" id="shippingPromoBox">
+    <p id="shippingPromoText">Agrega $100.00 para obtener <b>ENVÍO GRATIS</b> (Promo Diciembre).</p>
+    <div class="promo-bar"><div class="promo-fill" id="shippingPromoFill"></div></div>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total productos:</span><span id="cartTotal">$0.00</span></div>
+    <span class="cart-ship-note" id="cartShipNote">Costo de envío se coordina por WhatsApp (Gratis desde $100).</span>
+    <a class="wa" id="checkoutWa" href="#" target="_blank" rel="noopener">📲 Enviar pedido por WhatsApp</a>
+  </div>
+</div>
+
+<script>
+var WA = "593978833353";
+var FREE_SHIPPING_MIN = 100;
+
+function fallbackImg(label) {
+  return "https://placehold.co/600x600/ffffff/1a0d2e?text=" + encodeURIComponent(label);
+}
+
+var PRODUCTS = [
+  {
+    id: "lorcana-gateway-intro",
+    order: 1,
+    name: "Disney Lorcana TCG: Gateway – Juego Introductorio",
+    category: "Cartas Coleccionables",
+    subcategory: "Disney Lorcana",
+    language: "Inglés",
+    price: 40,
+    stock: 1,
+    imgs: [
+      "img/lorcana-gateway-1.png",
+      "img/lorcana-gateway-2.png",
+      "img/lorcana-gateway-3.png",
+      "img/lorcana-gateway-4.png",
+      "img/lorcana-gateway-5.png",
+      "img/lorcana-gateway-6.png.png",
+      "img/lorcana-gateway-7.png"
+    ],
+    fallback: fallbackImg("Disney Lorcana TCG\nGateway"),
+    specs: [
+      "Producto 100% original y sellado de fábrica por Ravensburger",
+      "Idioma: Inglés · Edad recomendada: 8+ años (2 jugadores, ~30 min)",
+      "Incluye 2 mazos iniciales (30 cartas c/u) y 4 sobres de recompensa (18 cartas c/u)",
+      "Trae tablero de juego, 30 contadores de daño, 2 marcadores/bases de personaje, reglamento, guía y folletos de consejos",
+      "Sistema progresivo ideal para aprender a jugar por etapas y desbloquear tipos de cartas"
+    ]
+  },
+  {
+    id: "funko-bitty-hogwarts-castle-bundle",
+    order: 2,
+    name: "Funko Bitty POP! Bitty Box Bundle – Hogwarts Castle",
+    category: "Funkos",
+    subcategory: "Harry Potter",
+    language: "Inglés",
+    price: 75,
+    stock: 1,
+    imgs: [
+      "img/hogwarts-castle-1.png",
+      "img/hogwarts-castle-2.png",
+      "img/hogwarts-castle-3.png",
+      "img/hogwarts-castle-4.png",
+      "img/hogwarts-castle-5.png",
+      "img/hogwarts-castle-6.png",
+      "img/hogwarts-castle-7.png",
+      "img/hogwarts-castle-8.png",
+      "img/hogwarts-castle-9.png",
+      "img/hogwarts-castle-10.png"
+    ],
+    fallback: fallbackImg("Funko Bitty POP!\nHogwarts Castle"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (merchandising oficial Harry Potter)",
+      "Idioma de empaque: Inglés · Figuras de vinilo en microescala (~2.3 cm de alto)",
+      "Incluye 1 vitrina/exhibidor plegable Bitty Box Hogwarts Castle con salas temáticas del castillo",
+      "Contiene 10 figuras Bitty POP! (Harry Potter con Chocolate Frog, Ron Weasley con Howler, Harry con Hedwig, Ron, Hermione, Hagrid, Draco Malfoy, Dobby, Dumbledore y Voldemort)",
+      "Cada Bitty POP! viene en estuche acrílico rígido con tapa base desmontable ideal para exhibir o regalo"
+    ]
+  },
+  {
+    id: "topps-chrome-wwe-2026-mega",
+    order: 32,
+    name: "2026 Topps Chrome® WWE – Mega Box",
+    category: "Cartas Coleccionables",
+    subcategory: "WWE",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "8 cartas por sobre", price: 15, stock: 6 },
+      { key: "caja", label: "Caja sellada", detail: "6 sobres (48 cartas)", price: 110, stock: 1 }
+    ],
+    imgs: [
+      "img/topps-chrome-wwe-2026-1.png",
+      "img/topps-chrome-wwe-2026-2.png",
+      "img/topps-chrome-wwe-2026-3.png",
+      "img/topps-chrome-wwe-2026-4.png",
+      "img/topps-chrome-wwe-2026-5.png",
+      "img/topps-chrome-wwe-2026-6.png",
+      "img/topps-chrome-wwe-2026-7.png",
+      "img/topps-chrome-wwe-2026-8.png",
+      "img/topps-chrome-wwe-2026-9.png"
+    ],
+    fallback: fallbackImg("2026 Topps Chrome WWE\nMega Box"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($15 USD · 8 cartas · 6 disponibles) o Caja sellada ($110 USD · 6 sobres / 48 cartas)",
+      "Exclusivas de Mega Box: Incluye 10 cartas paralelas X-Fractors por caja",
+      "Busca insertos especiales (Eras of Excellence, Focus Reel, Signalz, Feel the Pop, Helix) y autógrafos certificados de superestrellas y leyendas"
+    ]
+  },
+
+  {
+    id: "pju-magnetic-card-holder-35pt",
+    order: 5,
+    name: "PJU® Magnetic Card Holder 35PT – Protector Magnético con Protección UV (Unidad)",
+    category: "Accesorios",
+    subcategory: "Protectores magnéticos",
+    language: "Inglés",
+    price: 1.5,
+    stock: 10,
+    imgs: [
+      "img/protector-magentico-35pt-1.png",
+      "img/protector-magentico-35pt-2.png",
+      "img/protector-magentico-35pt-3.png",
+      "img/protector-magentico-35pt-4.png",
+      "img/protector-magentico-35pt-5.png",
+      "img/protector-magentico-35pt-6.png"
+    ],
+    fallback: fallbackImg("Protector Magnético\n35PT UV"),
+    specs: [
+      "Precio: $1.50 USD por unidad · Producto 100% original y sellado de fábrica",
+      "Grosor 35PT ideal para cartas estándar de TCG y deportes (Pokémon, Yu-Gi-Oh!, Magic, fútbol, F1, NBA)",
+      "Cierre magnético superior de alta firmeza (One-Touch) sin necesidad de tornillos",
+      "Acrílico ultraclaro resistente a rayones y agua con bloqueador de rayos UV para evitar decoloración",
+      "Esquinas internas tipo diamante (Diamond Corners) que protegen las puntas de tus cartas más valiosas"
+    ]
+  },
+  {
+    id: "summitflare-top-loaders",
+    order: 6,
+    name: "SummitFlare Top Loaders – Protectores Rígidos (Paquete x 25)",
+    category: "Accesorios",
+    subcategory: "Top loaders",
+    language: "Inglés",
+    price: 5,
+    stock: 1,
+    imgs: [
+      "img/top-loader-1.png",
+      "img/top-loader-2.png",
+      "img/top-loader-3.png"
+    ],
+    fallback: fallbackImg("Top Loaders\nPaquete x 25"),
+    specs: [
+      "Presentación: Paquete con 25 protectores rígidos ($5 USD por paquete)",
+      "Producto 100% original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Protectores rígidos transparentes (hard sleeves / card protectors) para cartas estándar",
+      "Diseño con esquinas redondeadas, material resistente y protección UV",
+      "Aptos para usar encima de fundas blandas (double protection) o en envíos y exhibición"
+    ]
+  },
+  {
+    id: "summitflare-soft-card-sleeves",
+    order: 7,
+    name: "SummitFlare Card Sleeves – Fundas Protectoras Blandas (Paquete x 100)",
+    category: "Accesorios",
+    subcategory: "Fundas blandas",
+    language: "Inglés",
+    price: 5,
+    stock: 1,
+    imgs: [
+      "img/card-sleeves-1.png",
+      "img/card-sleeves-2.png",
+      "img/card-sleeves-3.png"
+    ],
+    fallback: fallbackImg("Fundas Blandas\nPaquete x 100"),
+    specs: [
+      "Presentación: Paquete cerrado con 100 fundas protectoras blandas ($5 USD por paquete)",
+      "Producto 100% original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Fundas blandas transparentes (soft sleeves) para cartas estándar de TCG y deportes",
+      "Compatibles con doble protección (caben perfectamente dentro de top loaders rígidos)",
+      "Ideales para proteger bordes y superficies de cartas coleccionables"
+    ]
+  },
+  {
+    id: "topps-chrome-f1-2026-mega",
+    order: 8,
+    name: "2026 Topps Chrome® Formula 1 – Mega Box",
+    category: "Cartas Coleccionables",
+    subcategory: "Fórmula 1",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "7 cartas por sobre", price: 35, stock: 6 },
+      { key: "caja", label: "Caja sellada", detail: "6 sobres (42 cartas)", price: 250, stock: 1 }
+    ],
+    imgs: [
+      "img/topps-chrome-f1-2026-1.png",
+      "img/topps-chrome-f1-2026-2.png",
+      "img/topps-chrome-f1-2026-3.png"
+    ],
+    fallback: fallbackImg("2026 Topps Chrome F1\nMega Box"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($35 USD · 7 cartas) o Caja sellada ($250 USD · 6 sobres / 42 cartas)",
+      "Incluye insertos exclusivos de Mega Box y paralelas Chrome de pilotos y escuderías de F1",
+      "Posibilidad de encontrar cartas autografiadas Chrome oficiales (Chrome Autograph Cards)"
+    ]  },
+  {
+    id: "upper-deck-funko-pop-marvel-hobby",
+    order: 9,
+    name: "Upper Deck Funko Pop! Marvel Studios: The Infinity Saga – Hobby Box",
+    category: "Cartas Coleccionables",
+    subcategory: "Marvel / Funko",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "8 cartas por sobre", price: 8, stock: 24 },
+      { key: "caja", label: "Caja sellada", detail: "24 sobres (192 cartas)", price: 200, stock: 1 }
+    ],
+    imgs: [
+      "img/funko-marve-1.png",
+      "img/funko-marve-2.png",
+      "img/funko-marve-3.png",
+      "img/funko-marve-4.png",
+      "img/funko-marve-5.png",
+      "img/funko-marve-6.png"
+    ],
+    fallback: fallbackImg("Upper Deck Funko Pop!\nMarvel Infinity Saga"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($8 USD · 8 cartas · 24 disponibles) o Caja sellada ($200 USD · 24 sobres / 192 cartas)",
+      "Colección oficial de Marvel Studios: The Infinity Saga con diseños estilo Funko Pop!",
+      "Busca paralelas numeradas (3D SP, Platinum, Gold, Spectrum, Patina, Glow in the Dark, Clear Cut), insertos Art of Funko, Sketch Cards y redenciones de figuras Funko POP!"
+    ]  },
+  {
+    id: "michael-jackson-bad-world-tour-keepsake-hobby",
+    order: 10,
+    name: "Michael Jackson™ Bad World Tour Keepsake Premiere Edition – Hobby Box",
+    category: "Cartas Coleccionables",
+    subcategory: "Música / Michael Jackson",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "4 cartas por sobre", price: 9, stock: 16 },
+      { key: "caja", label: "Caja sellada", detail: "16 sobres (64 cartas)", price: 150, stock: 1 }
+    ],
+    imgs: [
+      "img/michael-jackson-cards-1.png",
+      "img/michael-jackson-cards-2.png",
+      "img/michael-jackson-cards-3.png",
+      "img/michael-jackson-cards-4.png",
+      "img/michael-jackson-cards-5.png",
+      "img/michael-jackson-cards-6.png",
+      "img/michael-jackson-cards-7.png",
+      "img/michael-jackson-cards-8.png",
+      "img/michael-jackson-cards-9.png"
+    ],
+    fallback: fallbackImg("Michael Jackson\nBad World Tour Hobby Box"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($9 USD · 4 cartas · 16 disponibles) o Caja sellada ($150 USD · 16 sobres / 64 cartas)",
+      "Garantiza 2 Hits Premium por Hobby Box (reliquias auténticas de gira, boletos VIP originales, paralelas numeradas a /87, /17 o /15, o autógrafos recortados)",
+      "Colección conmemorativa de más de 300 cartas (set base de 123 cartas en honor a los 123 conciertos del Bad World Tour) con posibilidad de reliquias de vestuario usado en gira, gemas y metales preciosos"
+    ]  },
+  {
+    id: "bindablu-dragon-trading-card-binder-400",
+    order: 11,
+    name: "BindaBlu Carpeta Coleccionable Dragón – Álbum con Cierre (400 Espacios)",
+    category: "Accesorios",
+    subcategory: "Carpetas / Álbumes",
+    language: "Inglés",
+    price: 35,
+    stock: 1,
+    imgs: [
+      "img/binder-dragon-1.png",
+      "img/binder-dragon-2.png",
+      "img/binder-dragon-3.png",
+      "img/binder-dragon-4.png",
+      "img/binder-dragon-5.png",
+      "img/binder-dragon-6.png",
+      "img/binder-dragon-7.png",
+      "img/binder-dragon-8.png"
+    ],
+    fallback: fallbackImg("Carpeta BindaBlu\n400 Espacios"),
+    specs: [
+      "Producto 100% original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Capacidad para hasta 400 cartas estándar: incluye 50 hojas extraíbles de polipropileno transparente de 4 bolsillos por cara (8 cartas por hoja)",
+      "Sistema metálico de 3 anillos recargable que permite añadir, quitar o reorganizar páginas fácilmente",
+      "Exterior acolchado en cuero sintético resistente al agua con diseño de dragón y cierre completo de cremallera para evitar polvo y caídas",
+      "Correa de muñeca integrada y compatibilidad universal con cartas estándar (Pokémon, Yu-Gi-Oh!, Magic, Lorcana, fútbol, F1 y deportes)"
+    ]
+  },
+  {
+    id: "baseball-leather-trading-card-binder-400",
+    order: 12,
+    name: "Carpeta Coleccionable Béisbol en Piel Sintética – Álbum con Cierre (400 Espacios)",
+    category: "Accesorios",
+    subcategory: "Carpetas / Álbumes",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/binder-baseball-1.png",
+      "img/binder-baseball-2.png",
+      "img/binder-baseball-3.png",
+      "img/binder-baseball-4.png",
+      "img/binder-baseball-5.png",
+      "img/binder-baseball-6.png",
+      "img/binder-baseball-7.png"
+    ],
+    fallback: fallbackImg("Carpeta Béisbol\n400 Espacios"),
+    specs: [
+      "Producto 100% original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Capacidad para hasta 400 cartas estándar: incluye 50 hojas extraíbles de doble cara con 4 bolsillos por lado (medida de bolsillo 7 x 9.5 cm)",
+      "Cubierta rígida acolchada en piel sintética negra resistente al agua y al polvo, con grabado de bateador de béisbol (dimensiones: 24 x 18 x 4.8 cm)",
+      "Sistema metálico de 3 anillos recargable para añadir o reorganizar páginas, más cierre completo de cremallera en 3 lados y correa de muñeca",
+      "Compatible con cartas de béisbol, fútbol, F1, Pokémon, Yu-Gi-Oh!, Magic: The Gathering y cualquier carta coleccionable de tamaño estándar"
+    ]
+  },
+  {
+    id: "funko-pop-tv-stranger-things-demogorgon-rift-1596",
+    order: 13,
+    name: "Funko POP! TV: Stranger Things – Demogorgon (Rift) #1596",
+    category: "Funkos",
+    subcategory: "Stranger Things",
+    language: "Inglés",
+    price: 35,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-demogorgon-1.png",
+      "img/funko-pop-demogorgon-2.png",
+      "img/funko-pop-demogorgon-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Stranger Things\nDemogorgon #1596"),
+    specs: [
+      "Producto 100% original y sellado de fábrica en caja con ventana de exhibición",
+      "Línea: Funko POP! Television · Licencia oficial Netflix Stranger Things · Número de caja: #1596",
+      "Idioma de empaque: Inglés · Material: Vinilo coleccionable",
+      "Altura aproximada: ~11.7 cm (4.6 pulgadas) con acabado translúcido y degradado rojo/amarillo inspirado en la grieta del Upside Down",
+      "Parte de la colección de la grieta junto a Vecna (#1595) y The Mind Flayer (#1597)"
+    ]
+  },
+  {
+    id: "funko-pop-harry-potter-5-pack",
+    order: 14,
+    name: "Funko POP! Harry Potter – Pack de 5 Figuras (Harry, Voldemort, Hermione, Dumbledore y Ron)",
+    category: "Funkos",
+    subcategory: "Harry Potter",
+    language: "Inglés",
+    price: 100,
+    stock: 1,
+    imgs: [
+      "img/funko-harry-potter-5set-1.png",
+      "img/funko-harry-potter-5set-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Harry Potter\nPack de 5 Figuras"),
+    specs: [
+      "Producto 100% original y sellado de fábrica en caja multipack con doble ventana de exhibición",
+      "Franquicia oficial Wizarding World / Harry Potter · Idioma de empaque: Inglés",
+      "Incluye 5 figuras de vinilo de tamaño estándar (~9.5 a 10 cm de alto cada una): Harry Potter, Lord Voldemort, Hermione Granger, Albus Dumbledore y Ron Weasley",
+      "Presentación de edición especial de 5 piezas ideal para exhibir cerrada o como regalo de colección",
+      "Aplica a Envío GRATIS por promoción de diciembre"
+    ]
+  },
+  {
+    id: "funko-pop-marvel-5-pack",
+    order: 15,
+    name: "Funko POP! Marvel – Pack de 5 Figuras (Spider-Man, Iron Man, Captain America, Hulk y Black Panther)",
+    category: "Funkos",
+    subcategory: "Marvel",
+    language: "Inglés",
+    price: 100,
+    stock: 25,
+    imgs: [
+      "img/funko-marvel-5set-1.png",
+      "img/funko-marvel-5set-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Marvel\nPack de 5 Figuras"),
+    specs: [
+      "Producto 100% original y sellado de fábrica en caja multipack con doble ventana de exhibición",
+      "Franquicia oficial Marvel · Idioma de empaque: Inglés",
+      "Incluye 5 figuras bobblehead de vinilo de tamaño estándar (~9.5 a 10.5 cm de alto cada una): Spider-Man, Iron Man (con base de vuelo), Captain America, Hulk y Black Panther",
+      "Presentación de edición especial de 5 piezas ideal para exhibir cerrada o como regalo de colección",
+      "Aplica a Envío GRATIS por promoción de diciembre"
+    ]
+  },
+  {
+    id: "topps-premier-league-2026-27-golden-boot-tin",
+    order: 16,
+    name: "2026/27 Topps Flagship Premier League – Lata Golden Boot (Golden Boot Tin)",
+    category: "Cartas Coleccionables",
+    subcategory: "Fútbol / Premier League",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "1 sobre + 1 carta de regalo", price: 15, stock: 5 },
+      { key: "caja", label: "Lata sellada", detail: "5 sobres (50 cartas)", price: 95, stock: 1 }
+    ],
+    imgs: [
+      "img/golden-boot-premier-league-1.png",
+      "img/golden-boot-premier-league-2.png",
+      "img/golden-boot-premier-league-3.png"
+    ],
+    fallback: fallbackImg("Topps Premier League\nGolden Boot Tin 26/27"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Licencia oficial Premier League · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($15 USD · incluye 1 carta de regalo) o Lata sellada ($95 USD · 5 sobres / 50 cartas)",
+      "Exclusivas de lata: Incluye 9 cartas exclusivas Golden Boot dedicadas a los máximos goleadores de la liga",
+      "Posibilidad de encontrar autógrafos firmados directamente en carta (On-Card Golden Boot Autographs) en latas con suerte (Lucky Tins), además de insertos Nitro Boost, 8-Bit Ballers, Chrome Classics y Gold Lion"
+    ]  },
+  {
+    id: "funko-pop-games-pokemon-gengar-1031",
+    order: 17,
+    name: "Funko POP! Games: Pokémon – Gengar (Ectoplasma) #1031",
+    category: "Funkos",
+    subcategory: "Pokémon",
+    language: "Inglés",
+    price: 35,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-gengar-1.png",
+      "img/funko-pop-gengar-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Pokémon\nGengar #1031"),
+    specs: [
+      "Producto 100% original y sellado de fábrica en caja con ventana de exhibición",
+      "Línea: Funko POP! Games · Licencia oficial Pokémon · Número de caja: #1031",
+      "Idioma de empaque: Inglés · Material: Vinilo coleccionable",
+      "Altura aproximada: ~10.2 cm (4 pulgadas) con diseño clásico de Gengar de tipo Fantasma/Veneno",
+      "Pieza esencial para coleccionistas de la primera generación de Kanto"
+    ]
+  },
+  {
+    id: "panini-prizm-fifa-2025-26",
+    order: 18,
+    name: "2025-26 Panini Prizm FIFA Soccer",
+    category: "Cartas Coleccionables",
+    subcategory: "Fútbol / Mundial",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "4 cartas por sobre", price: 7.5, stock: 24 },
+      { key: "caja", label: "Caja sellada", detail: "24 sobres (96 cartas)", price: 200, stock: 1 }
+    ],
+    imgs: [
+      "img/panini-prizm-fifa-2526-1.png",
+      "img/panini-prizm-fifa-2526-2.png",
+      "img/panini-prizm-fifa-2526-3.png"
+    ],
+    fallback: fallbackImg("2025-26 Panini Prizm\nFIFA Soccer"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($7.50 USD · 4 cartas) o Caja sellada ($200 USD · 24 sobres)",
+      "Colección oficial 2025-26 Panini Prizm FIFA Soccer con acabado metalizado Prizm de selecciones y estrellas internacionales",
+      "Promedio por caja: Encuentra 3 paralelas Prizm exclusivas (incluyendo Gold Pulsar y Black Pulsar)",
+      "Posibilidad de encontrar Silver Prizm e insertos ultra raros como Sublime"
+    ]
+  },
+  {
+    id: "topps-merlin-uefa-25-26",
+    order: 19,
+    name: "2025-26 Topps Merlin UEFA Club Competitions Soccer",
+    category: "Preventa",
+    subcategory: "Fútbol / UEFA",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "4 cartas por sobre", price: 7.5, stock: 7 },
+      { key: "caja", label: "Caja sellada", detail: "Value Box · 7 sobres", price: 75, stock: 1 }
+    ],
+    imgs: [
+      "img/topps-merlin-UEFA-25-26-1.png",
+      "img/topps-merlin-UEFA-25-26-2.png",
+      "img/topps-merlin-UEFA-25-26-3.png",
+      "img/topps-merlin-UEFA-25-26-4.png",
+      "img/topps-merlin-UEFA-25-26-5.png",
+      "img/topps-merlin-UEFA-25-26-6.png",
+      "img/topps-merlin-UEFA-25-26-7.png",
+      "img/topps-merlin-UEFA-25-26-8.png",
+      "img/topps-merlin-UEFA-25-26-9.png"
+    ],
+    fallback: fallbackImg("2025-26 Topps Merlin UEFA\nPreventa"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($7.50 USD · 4 cartas) o Caja Value Box sellada ($75 USD · 7 sobres / 28 cartas)",
+      "Competiciones oficiales UEFA (Champions League, Europa League y Conference League)",
+      "Exclusivas de Value Box: Incluye cartas paralelas Mini Diamond Refractor",
+      "Busca insertos especiales (Ageless Alchemy, Mystic Nights, Enchanting, Merlin's Gamers, National Heroes), Short Prints (Renaissance, The Shiny) y autógrafos certificados en cajas con suerte (Lucky Boxes)"
+    ]
+  },
+  {
+    id: "panini-donruss-nba-2020-21",
+    order: 20,
+    name: "2020-21 Panini Donruss NBA Basketball",
+    category: "Preventa",
+    subcategory: "NBA / Baloncesto",
+    language: "Inglés",
+    variants: [
+      { key: "sobre", label: "Sobre suelto", detail: "8 cartas por sobre", price: 12.5, stock: 24 },
+      { key: "caja", label: "Caja sellada", detail: "24 sobres · 1 autógrafo", price: 325, stock: 1 }
+    ],
+    imgs: [
+      "img/panini-donruss-NBA-20-21-1.png",
+      "img/panini-donruss-NBA-20-21-2.png",
+      "img/panini-donruss-NBA-20-21-3.png"
+    ],
+    fallback: fallbackImg("2020-21 Panini Donruss NBA\nPreventa"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Opciones disponibles: Sobre suelto ($12.50 USD · 8 cartas) o Caja sellada ($325 USD · 24 sobres / 192 cartas)",
+      "Temporada NBA 2020-21 con la camada de novatos Rated Rookies (Anthony Edwards, LaMelo Ball, Tyrese Haliburton, Tyrese Maxey, Desmond Bane)",
+      "Hit garantizado por caja: Encuentra 1 autógrafo por caja en promedio (Signature Series / Rated Rookies Signatures)",
+      "Busca paralelas exclusivas Green Laser y Yellow Laser, además de insertos clásicos como Net Marvels, Crunch Time y The Rookies"
+    ]
+  },
+  {
+    id: "topps-fc-barcelona-26-27-collector-tin",
+    order: 21,
+    name: "2026/27 Topps FC Barcelona – Collector Tin (Lata Coleccionista · 35 Cartas)",
+    category: "Preventa",
+    subcategory: "Fútbol / LaLiga",
+    language: "Inglés",
+    price: 75,
+    stock: 3,
+    imgs: [
+      "img/topps-tin-barcelona-25-27-1.png",
+      "img/topps-tin-barcelona-25-27-2.png",
+      "img/topps-tin-barcelona-25-27-3.png",
+      "img/topps-tin-barcelona-25-27-4.png",
+      "img/topps-tin-barcelona-25-27-5.png",
+      "img/topps-tin-barcelona-25-27-6.png",
+      "img/topps-tin-barcelona-25-27-7.png",
+      "img/topps-tin-barcelona-25-27-8.png",
+      "img/topps-tin-barcelona-25-27-9.png"
+    ],
+    fallback: fallbackImg("2026/27 Topps FC Barcelona\nCollector Tin (Preventa)"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original y sellado de fábrica (Factory Sealed) · Licencia oficial FC Barcelona",
+      "Idioma: Inglés · Presentación: Lata metálica coleccionista azulgrana con funda exterior y escudo oficial del club",
+      "Configuración: 35 cartas coleccionables oficiales por lata (plantilla actual, jóvenes promesas y leyendas del Barça)",
+      "Garantizado por lata: Incluye 2 cartas paralelas numeradas secuencialmente por lata",
+      "Busca insertos especiales Gold Vault Limited Edition y posibilidad de encontrar cartas autografiadas certificadas de jugadores actuales e históricos (incluyendo las ultra raras Gold Foilfractor Autographs 1/1) en latas seleccionadas"
+    ]
+  },
+  {
+    id: "topps-real-madrid-26-27-collector-tin",
+    order: 22,
+    name: "2026/27 Topps Real Madrid C.F. – Collector Tin (Lata Coleccionista · 35 Cartas)",
+    category: "Preventa",
+    subcategory: "Fútbol / LaLiga",
+    language: "Inglés",
+    price: 75,
+    stock: 3,
+    imgs: [
+      "img/topps-tin-real-madrid-25-27-1.png",
+      "img/topps-tin-real-madrid-25-27-2.png",
+      "img/topps-tin-real-madrid-25-27-3.png",
+      "img/topps-tin-real-madrid-25-27-4.png",
+      "img/topps-tin-real-madrid-25-27-5.png",
+      "img/topps-tin-real-madrid-25-27-6.png",
+      "img/topps-tin-real-madrid-25-27-7.png",
+      "img/topps-tin-real-madrid-25-27-8.png",
+      "img/topps-tin-real-madrid-25-27-9.png"
+    ],
+    fallback: fallbackImg("2026/27 Topps Real Madrid\nCollector Tin (Preventa)"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original y sellado de fábrica (Factory Sealed) · Licencia oficial Real Madrid C.F.",
+      "Idioma: Inglés · Presentación: Lata metálica coleccionista con funda exterior y escudo oficial del club",
+      "Configuración: 35 cartas coleccionables oficiales por lata (estrellas actuales como Kylian Mbappé, Jude Bellingham, Vinícius Jr., Arda Güler y leyendas como Iker Casillas y Karim Benzema)",
+      "Garantizado por lata: Incluye 2 cartas paralelas numeradas secuencialmente por lata",
+      "Busca insertos especiales Gold Vault Limited Edition y posibilidad de encontrar cartas autografiadas certificadas de jugadores e ídolos merengues (incluyendo Gold Foilfractor Autographs 1/1) en cajas afortunadas"
+    ]
+  },
+  {
+    id: "kinder-joy-stranger-things-funko-usa",
+    order: 23,
+    name: "Kinder Joy® Funko POP! Stranger Things – Versión USA (Unidad)",
+    category: "Preventa",
+    subcategory: "Stranger Things / Coleccionables",
+    language: "Inglés",
+    price: 5,
+    stock: 15,
+    imgs: [
+      "img/kider-joy-1.png",
+      "img/kider-joy-2.png",
+      "img/kider-joy-3.png",
+      "img/kider-joy-4.png",
+      "img/kider-joy-5.png",
+      "img/kider-joy-6.png",
+      "img/kider-joy-7.png"
+    ],
+    fallback: fallbackImg("Kinder Joy Funko POP!\nStranger Things USA"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original e importado (Versión USA) sellado de fábrica",
+      "Presentación: Huevo individual de 20 g (0.7 oz) con doble compartimento (golosina + juguete sorpresa oficial)",
+      "Incluye figura coleccionable edición limitada Funko POP! Stranger Things de Netflix (personajes como Eleven, Dustin, Max, Hopper, Demogorgon, Eddie, Mike, Lucas y variantes Upside Down)",
+      "Delicioso postre de crema dulce de leche y cacao con dos bolitas crujientes de wafer cubiertas de cacao y cucharita incluida",
+      "Compatible con la app gratuita Applaydu para escanear y desbloquear experiencias digitales y realidad aumentada"
+    ]
+  },
+  {
+    id: "yugioh-magnificent-maestros-box",
+    order: 24,
+    name: "Yu-Gi-Oh! TCG: Magnificent Maestros – Caja Sellada (1st Edition)",
+    category: "Preventa",
+    subcategory: "Yu-Gi-Oh!",
+    language: "Inglés",
+    price: 60,
+    stock: 2,
+    imgs: [
+      "img/magnificent-maestros-yu-gi-oh-1.png"
+    ],
+    fallback: fallbackImg("Yu-Gi-Oh! TCG\nMagnificent Maestros"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original y sellado de fábrica por Konami (English Edition · 1st Edition)",
+      "Configuración por caja: 3 sobres de 5 cartas cada uno + 3 cartas promocionales Secret Rare adicionales (18 cartas foil en total por caja)",
+      "Incluye 18 nuevas cartas 'reimaginadas' inspiradas en duelistas icónicos del anime (Seto Kaiba, Zane Truesdale, Jack Atlas, Kite Tenjo, Yuto/Yugo/Yuri y Varis) con versiones Extended Art",
+      "Trae 21 cartas nuevas de soporte para arquetipos Toon (incluyendo Blue-Eyes Ultimate Toon Dragon), Witchcrafter y Unchained, más 10 variantes arte Chibi",
+      "Posibilidad de obtener cartas Starlight Rare y las ultra raras Grand Master Rares numeradas individualmente (/100)"
+    ]
+  },
+  {
+    id: "ravensburger-disney-lorcana-princess-lorebook",
+    order: 25,
+    name: "Ravensburger Disney Lorcana TCG: Lorebook – Carpeta Coleccionable Princesas (252 Espacios)",
+    category: "Preventa",
+    subcategory: "Disney Lorcana / Carpetas",
+    language: "Inglés",
+    price: 45,
+    stock: 1,
+    imgs: [
+      "img/binder-princesas-lorcana-1.png",
+      "img/binder-princesas-lorcana-2.png",
+      "img/binder-princesas-lorcana-3.png",
+      "img/binder-princesas-lorcana-4.png",
+      "img/binder-princesas-lorcana-5.png"
+    ],
+    fallback: fallbackImg("Disney Lorcana Lorebook\nPrincesas (252 Cartas)"),
+    specs: [
+      "Modalidad: PREVENTA · Producto 100% original y sellado de fábrica por Ravensburger · Licencia oficial Disney Lorcana TCG",
+      "Capacidad para hasta 252 cartas de tamaño estándar: 14 páginas integradas de 9 bolsillos por cara con carga lateral (18 cartas por hoja) más 4 bolsillos extra para cartas oversized",
+      "Arte exclusivo con temática de Princesas Disney (Ariel, Jasmine, Bella, Rapunzel, Cenicienta y Moana) e íconos de las seis tintas de Lorcana en el lomo",
+      "Dimensiones compactas y portátiles: 9.53\" x 7.32\" x 1.06\" (aprox. 24.2 x 18.6 x 2.7 cm) con banda elástica de cierre para mantener tus cartas seguras",
+      "Páginas libres de ácido y PVC diseñadas para proteger cartas foil y de colección tanto para jugadores como coleccionistas"
+    ]
+  },
+  {
+    id: "topps-mlb-holiday-2026-pack",
+    order: 26,
+    name: "2026 Topps Holiday MLB Baseball – Sobre Individual (10 Cartas)",
+    category: "Cartas Coleccionables",
+    subcategory: "Béisbol / MLB",
+    language: "Inglés",
+    price: 12,
+    stock: 9,
+    imgs: [
+      "img/topps-baseball-holyday-2026-1.png",
+      "img/topps-baseball-holyday-2026-2.png",
+      "img/topps-baseball-holyday-2026-3.png",
+      "img/topps-baseball-holyday-2026-4.png",
+      "img/topps-baseball-holyday-2026-5.png",
+      "img/topps-baseball-holyday-2026-6.png",
+      "img/topps-baseball-holyday-2026-7.png",
+      "img/topps-baseball-holyday-2026-8.png"
+    ],
+    fallback: fallbackImg("2026 Topps Holiday MLB\nSobre Individual"),
+    specs: [
+      "Presentación: Sobre individual sellado de fábrica ($12 USD c/u) proveniente de Mega Box de 10 sobres · Producto 100% original",
+      "Colección oficial 2026 Topps Holiday MLB Baseball · Idioma: Inglés",
+      "Contenido por sobre: 10 cartas coleccionables con diseño festivo navideño de estrellas y novatos (RC) de las Grandes Ligas (Shohei Ohtani, Aaron Judge, Munetaka Murakami, Jacob Misiorowski, entre otros)",
+      "Posibilidad de encontrar paralelas exclusivas Holiday (Metallic Snowflake, Glitter, Chrome Variations), variaciones Short Print (Holiday Variation SPs / Hidden Elf) y cartas autografiadas o con reliquia de juego",
+      "Ideal para coleccionistas de béisbol que buscan abrir sobres sueltos de edición navideña"
+    ]
+  },
+  {
+    id: "topps-wwe-john-cena-2025-commemorative-box",
+    order: 30,
+    name: "2025 Topps WWE John Cena – Commemorative Collection Box (Caja Sellada · 25 Cartas)",
+    category: "Cartas Coleccionables",
+    subcategory: "WWE",
+    language: "Inglés",
+    price: 225,
+    stock: 1,
+    imgs: [
+      "img/topps-john-cena-conmemorative-1.png",
+      "img/topps-john-cena-conmemorative-2.png",
+      "img/topps-john-cena-conmemorative-3.png"
+    ],
+    fallback: fallbackImg("2025 Topps WWE John Cena\nCommemorative Box"),
+    specs: [
+      "Producto 100% original y sellado de fábrica (Factory Sealed) · Idioma: Inglés",
+      "Edición especial tributo a los 23 años de carrera de John Cena en WWE (debut, etapa Doctor of Thuganomics, cinturón Spinner, 17 reinados mundiales y gira de despedida)",
+      "Configuración: 1 sobre especial por caja con 25 cartas (incluye el set base conmemorativo de 22 hitos + 1 inserto o Short Print + 2 paralelas numeradas o 1 paralela y 1 Hit en promedio)",
+      "Busca insertos Famed Foes y Marquee Moves, reliquias Farewell Tour Relics y paralelas numeradas desde /125 hasta /1 FoilFractor",
+      "Posibilidad de encontrar autógrafos certificados en carta (On-Card Autographs), Jumbo Auto-Relics y autógrafos dobles Famed Foes Dual Autographs (junto a Randy Orton, The Rock, CM Punk o Kurt Angle) · Aplica a Envío GRATIS por promoción de diciembre"
+    ]
+  },
+  {
+    id: "hot-wheels-formula-1-2025-10-pack",
+    order: 28,
+    name: "Hot Wheels® Formula 1® 2025 – Colección Oficial (Mystery Car o Set Completo 10 Autos)",
+    category: "Coleccionables",
+    subcategory: "Fórmula 1 / Hot Wheels",
+    language: "Inglés",
+    variants: [
+      { key: "mystery", label: "Mystery Car (1 auto)", detail: "1 escudería sorpresa 1:64", price: 5, stock: 8 },
+      { key: "set", label: "Set completo (10 autos)", detail: "Caja sellada 10 escuderías", price: 50, stock: 1 }
+    ],
+    imgs: [
+      "img/hot-wheels-f1-2025-1.png",
+      "img/hot-wheels-f1-2025-2.png",
+      "img/hot-wheels-f1-2025-3.png",
+      "img/hot-wheels-f1-2025-4.png",
+      "img/hot-wheels-f1-2025-5.png",
+      "img/hot-wheels-f1-2025-6.png"
+    ],
+    fallback: fallbackImg("Hot Wheels Formula 1\n2025 10-Pack"),
+    specs: [
+      "Producto 100% original Mattel con licencia oficial Formula 1® · Escala 1:64 en metal die-cast con detalles auténticos y llantas AeroDisc",
+      "Opciones disponibles: Mystery Car individual ($5 USD · 1 auto sorpresa de la parrilla 2025) o Set Completo ($50 USD · caja sellada de fábrica con los 10 autos)",
+      "Reúne las 10 escuderías oficiales de la temporada 2025 de Fórmula 1 con sus decoraciones reales: Scuderia Ferrari HP, Oracle Red Bull Racing, McLaren, Mercedes-AMG Petronas y Aston Martin Aramco",
+      "Incluye además BWT Alpine, Visa Cash App Racing Bulls, Atlassian Williams Racing, MoneyGram Haas F1 Team y Kick Sauber F1 Team",
+      "Presentación de colección ideal tanto para exhibir en su caja panorámica como para completar la parrilla pieza por pieza"
+    ]
+  },
+  {
+    id: "topps-disney-wonder-2025-pack",
+    order: 29,
+    name: "2025 Topps Disney Wonder – Sobre Individual (6 Cartas)",
+    category: "Cartas Coleccionables",
+    subcategory: "Disney",
+    language: "Inglés",
+    price: 8.5,
+    stock: 5,
+    imgs: [
+      "img/topps-2025-disney-wonder-1.png",
+      "img/topps-2025-disney-wonder-2.png",
+      "img/topps-2025-disney-wonder-3.png",
+      "img/topps-2025-disney-wonder-4.png",
+      "img/topps-2025-disney-wonder-5.png",
+      "img/topps-2025-disney-wonder-6.png",
+      "img/topps-2025-disney-wonder-7.png",
+      "img/topps-2025-disney-wonder-8.png",
+      "img/topps-2025-disney-wonder-9.png"
+    ],
+    fallback: fallbackImg("2025 Topps Disney Wonder\nSobre Individual"),
+    specs: [
+      "Presentación: Sobre individual sellado de fábrica ($8.50 USD c/u) proveniente de Value Box de 7 sobres · Producto 100% original",
+      "Colección oficial 2025 Topps Disney Wonder · Idioma: Inglés",
+      "Contenido por sobre: 6 cartas coleccionables del set base escalonado de 190 cartas (Tier 1, Tier 2, Princesas y Villanos de Disney)",
+      "Posibilidad de encontrar paralelas exclusivas Diamante Foil, paralelas numeradas (Purple /99, Gold /50, Orange /25, Black /10, Red /5, FoilFractor 1/1) e insertos Furry Friends, Enchanted Stickers, Cinderella 75th Story y Castles, Cottages and Casas",
+      "Posibilidad de encontrar Sketch Cards artísticas originales y autógrafos certificados Topps Enchanted Autographs"
+    ]
+  },
+  {
+    id: "topps-chrome-wwe-2026-pack",
+    order: 31,
+    name: "2026 Topps Chrome® WWE – Sobre Individual (4 Cartas)",
+    category: "Cartas Coleccionables",
+    subcategory: "WWE",
+    language: "Inglés",
+    price: 9.5,
+    stock: 8,
+    imgs: [
+      "img/topps-2026-wwe-topps-chrome-1.png",
+      "img/topps-2026-wwe-topps-chrome-2.png",
+      "img/topps-2026-wwe-topps-chrome-3.png",
+      "img/topps-2026-wwe-topps-chrome-4.png",
+      "img/topps-2026-wwe-topps-chrome-5.png",
+      "img/topps-2026-wwe-topps-chrome-6.png",
+      "img/topps-2026-wwe-topps-chrome-7.png",
+      "img/topps-2026-wwe-topps-chrome-8.png",
+      "img/topps-2026-wwe-topps-chrome-9.png"
+    ],
+    fallback: fallbackImg("2026 Topps Chrome WWE\nSobre Individual"),
+    specs: [
+      "Presentación: Sobre individual sellado de fábrica ($9.50 USD c/u) proveniente de Value Box de 7 sobres · Producto 100% original",
+      "Colección oficial 2026 Topps Chrome® WWE · Idioma: Inglés",
+      "Contenido por sobre: 4 cartas cromadas de superestrellas actuales (Cody Rhodes, Roman Reigns, Rhea Ripley, Seth Rollins, Stephanie Vaquer, Giulia, Jacob Fatu) y leyendas (The Rock, Triple H, Stone Cold, Undertaker)",
+      "Posibilidad de encontrar paralelas exclusivas Diamond Plate Refractors de Value Box, refractors numerados e insertos como Focus Reel, Eras of Excellence, Helix, Let's Go, Signalz y Feel the Pop",
+      "Posibilidad de encontrar autógrafos certificados Topps Chrome (Main Event Autographs y estrellas de RAW/SmackDown)"
+    ]
+  },
+  {
+    id: "topps-flagship-nfl-2026-pack",
+    order: 31,
+    name: "2026 Topps Flagship Football NFL – Sobre Individual (14 Cartas)",
+    category: "Cartas Coleccionables",
+    subcategory: "Fútbol Americano / NFL",
+    language: "Inglés",
+    price: 12,
+    stock: 10,
+    imgs: [
+      "img/topps-nfl-flagship-2026-1.png",
+      "img/topps-nfl-flagship-2026-2.png"
+    ],
+    fallback: fallbackImg("2026 Topps Flagship NFL\nSobre Individual"),
+    specs: [
+      "Presentación: Sobre individual sellado de fábrica ($12 USD c/u) proveniente de Super Box · Producto 100% original",
+      "Colección oficial 2026 Topps Flagship Football (licencia NFL / NFLPA) · Idioma: Inglés",
+      "Contenido por sobre: 14 cartas coleccionables de figuras estrellas y novatos (Lamar Jackson, Caleb Williams, Drake Maye, Jahmyr Gibbs, Cam Ward, Bo Nix, entre otros)",
+      "Posibilidad de encontrar cartas Chrome, paralelas numeradas secuencialmente, insertos especiales y cartas con autógrafo o reliquia usada en partido"
+    ]
+  },
+  {
+    id: "topps-stadium-club-chrome-uefa-25-26-pack",
+    order: 32,
+    name: "2025/26 Topps Stadium Club Chrome® UEFA Champions League – Sobre Individual (4 Cartas)",
+    category: "Cartas Coleccionables",
+    subcategory: "Fútbol / UEFA",
+    language: "Inglés",
+    price: 9.5,
+    stock: 5,
+    imgs: [
+      "img/topps-stadium-club-chrome-UEFA-2025-26-1.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-2.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-3.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-4.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-5.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-6.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-7.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-8.png",
+      "img/topps-stadium-club-chrome-UEFA-2025-26-9.png"
+    ],
+    fallback: fallbackImg("2025/26 Stadium Club Chrome\nUEFA Sobre Individual"),
+    specs: [
+      "Presentación: Sobre individual sellado de fábrica ($9.50 USD c/u) proveniente de Value Box de 7 sobres · Producto 100% original",
+      "Colección oficial 2025/26 Topps Stadium Club Chrome® UEFA Champions League · Idioma: Inglés",
+      "Contenido por sobre: 4 cartas cromadas con fotografía artística de borde completo de estrellas actuales (Lamine Yamal, Bukayo Saka, Raphinha, Michael Olise, Estêvão Willian, Désiré Doué, João Pedro) y leyendas (Thierry Henry, Ronaldo, Patrick Kluivert, Dennis Bergkamp, Lothar Matthäus, Paul Scholes)",
+      "Posibilidad de encontrar paralelas exclusivas Raywave Parallels de Value Box, Pink, Purple, Red, Gold, Orange/Black Electric y Superfractors 1/1",
+      "Busca insertos Beam Team, Say Cheese!, That #UCL Feeling, Warpspeed y autógrafos certificados Base Card y Behind The Lens Autographs (incluyendo Dark Room, Black & White y Superfractor 1/1)"
+    ]
+  },
+  {
+    id: "topps-f1-turbo-attax-2026-starter-pack",
+    order: 33,
+    name: "2026 Topps Formula 1® Turbo Attax – Starter Pack (Juego Introductorio)",
+    category: "Cartas Coleccionables",
+    subcategory: "Fórmula 1",
+    language: "Inglés",
+    price: 45,
+    stock: 1,
+    imgs: [
+      "img/topps-turbo-attax-f1-starter-pack-1.png"
+    ],
+    fallback: fallbackImg("2026 Topps F1 Turbo Attax\nStarter Pack"),
+    specs: [
+      "Producto 100% original y sellado de fábrica por Topps · Licencia oficial Formula 1® · Idioma: Inglés",
+      "Incluye sobres con un total de 19 cartas coleccionables de la temporada 2026 de Fórmula 1 más 2 cartas de Edición Limitada (Limited Edition) exclusivas del pack",
+      "Trae carpeta/álbum coleccionador (Binder), guía oficial del coleccionista (Collector Guide) y tapete de juego (Game Mat) para jugar o exhibir",
+      "Ideal para iniciar la colección 2026 de Fórmula 1 con pilotos, escuderías y cartas especiales de Turbo Attax"
+    ]
+  },
+  {
+    id: "funko-pocket-pop-harry-potter-advent-calendar-24",
+    order: 34,
+    name: "Funko Pocket POP! Calendario de Adviento: Harry Potter – 24 Días (Gingerbread)",
+    category: "Funkos",
+    subcategory: "Harry Potter",
+    language: "Inglés",
+    price: 120,
+    stock: 1,
+    imgs: [
+      "img/funko-calendario-adviento-harry-potter-1.png",
+      "img/funko-calendario-adviento-harry-potter-2.png",
+      "img/funko-calendario-adviento-harry-potter-3.png",
+      "img/funko-calendario-adviento-harry-potter-4.png",
+      "img/funko-calendario-adviento-harry-potter-5.png",
+      "img/funko-calendario-adviento-harry-potter-6.png",
+      "img/funko-calendario-adviento-harry-potter-7.png",
+      "img/funko-calendario-adviento-harry-potter-8.png",
+      "img/funko-calendario-adviento-harry-potter-9.png"
+    ],
+    fallback: fallbackImg("Funko Calendario Adviento\nHarry Potter 24 Días"),
+    specs: [
+      "Producto 100% original y sellado de fábrica · Licencia oficial Wizarding World / Harry Potter · Idioma de empaque: Inglés",
+      "Calendario de adviento con 24 puertas numeradas que incluyen 24 figuras coleccionables Pocket POP! de vinilo con base transparente",
+      "Incluye versiones temáticas navideñas tipo galleta de jengibre (Gingerbread Harry Potter con Hedwig, Hermione Granger, Ron Weasley, Dumbledore) y figuras clásicas con detalles invernales y accesorios",
+      "La caja frontal abatible se despliega como escenario/base de exhibición para acomodar las figuras · Aplica a Envío GRATIS por promoción de diciembre"
+    ]
+  },
+  {
+    id: "funko-pop-football-lamine-yamal-74-facsimile-signed",
+    order: 35,
+    name: "Funko POP! Football: FC Barcelona – Lamine Yamal #74 (Autógrafo Facsímil)",
+    category: "Funkos",
+    subcategory: "Fútbol / LaLiga",
+    language: "Inglés",
+    price: 65,
+    stock: 1,
+    imgs: [
+      "img/funko-firmado-lamine-yamal-1.png",
+      "img/funko-firmado-lamine-yamal-2.png",
+      "img/funko-firmado-lamine-yamal-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Lamine Yamal\n#74 Autógrafo Facsímil"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Football · Licencia oficial FC Barcelona · Número de caja: #74",
+      "Incluye autógrafo facsímil (reimpresión láser en la ventana de la caja, no es firma a mano) más protector acrílico/plástico transparente",
+      "Figura de vinilo coleccionable (~10 cm de alto) con el uniforme azulgrana del Barça, botines rosados y su celebración característica"
+    ]
+  },
+  {
+    id: "funko-pocket-pop-star-wars-holiday-advent-mystery",
+    order: 36,
+    name: "Funko Pocket POP! Calendario de Adviento: Star Wars Holiday – Figura Mystery (Unidad)",
+    category: "Funkos",
+    subcategory: "Star Wars",
+    language: "Inglés",
+    price: 5,
+    stock: 22,
+    imgs: [
+      "img/funko-calendario-de-adviento-star-wars-1.png",
+      "img/funko-calendario-de-adviento-star-wars-2.png",
+      "img/funko-calendario-de-adviento-star-wars-3.png",
+      "img/funko-calendario-de-adviento-star-wars-4.png",
+      "img/funko-calendario-de-adviento-star-wars-5.png"
+    ],
+    fallback: fallbackImg("Funko Pocket POP!\nStar Wars Mystery"),
+    specs: [
+      "Presentación: Figura individual sorpresa ($5 USD c/u) proveniente del Calendario de Adviento Funko Pocket POP! Star Wars Holiday (24 días)",
+      "Producto original y sellado de fábrica · Licencia oficial Star Wars / Disney · Idioma de empaque: Inglés",
+      "Figuras coleccionables Pocket POP! de vinilo (~5 cm / 2 pulgadas de alto) con temática navideña",
+      "Posibles personajes de la colección: Darth Vader navideño, Luke Skywalker con bastón de caramelo, Princesa Leia con vestido de copos de nieve, Stormtrooper muñeco de nieve y otros personajes sorpresa de la galaxia"
+    ]
+  },
+  {
+    id: "soporte-acrilico-exhibicion-tarjetas",
+    order: 37,
+    name: "Soporte Acrílico de Exhibición para Tarjetas – Mini Caballete 2.2\" (Unidad)",
+    category: "Accesorios",
+    subcategory: "Soportes / Exhibición",
+    language: "Inglés",
+    price: 0.75,
+    stock: 25,
+    imgs: [
+      "img/soporte-acrilico-1.png",
+      "img/soporte-acrilico-2.png",
+      "img/soporte-acrilico-3.png",
+      "img/soporte-acrilico-4.png",
+      "img/soporte-acrilico-5.png",
+      "img/soporte-acrilico-6.png"
+    ],
+    fallback: fallbackImg("Soporte Acrílico\nMini Caballete 2.2\""),
+    specs: [
+      "Precio: $0.75 USD por unidad · Producto original y sellado de fábrica (proveniente de paquete de 50 unidades)",
+      "Dimensiones aproximadas: 5.5 cm (2.2 pulgadas) de alto x 5.5 cm de base x 4 cm de profundidad",
+      "Material acrílico transparente de diseño triangular sólido para mayor estabilidad",
+      "Ideal para exhibir tarjetas deportivas (béisbol, fútbol, F1), TCG, top loaders, protectores magnéticos y losas gradeadas"
+    ]
+  },
+  {
+    id: "valun-protector-losa-psa-guarda",
+    order: 38,
+    name: "VALUN – Guarda / Protector de Borde para Cartas Gradeadas PSA (Unidad)",
+    category: "Accesorios",
+    subcategory: "Protectores PSA",
+    language: "Inglés",
+    price: 5,
+    stock: 10,
+    imgs: [
+      "img/guardas-de-cartas-gradeadas-1.png",
+      "img/guardas-de-cartas-gradeadas-2.png",
+      "img/guardas-de-cartas-gradeadas-3.png",
+      "img/guardas-de-cartas-gradeadas-4.png",
+      "img/guardas-de-cartas-gradeadas-5.png",
+      "img/guardas-de-cartas-gradeadas-6.png",
+      "img/guardas-de-cartas-gradeadas-7.png"
+    ],
+    fallback: fallbackImg("VALUN Guarda PSA\nBumper TPU"),
+    specs: [
+      "Precio: $5 USD por unidad · Producto original y sellado de fábrica (multicolor, borde protector únicamente)",
+      "Compatible con losas graduadas PSA (Slabs) · Diseño de frente y reverso abiertos para exhibir sin reflejos",
+      "Fabricado en TPU premium (más resistente y firme que la silicona común, mantiene su forma y tiene tacto suave)",
+      "Bordes que absorben impactos: protege contra astillas, grietas, rayones y rozaduras al almacenar o exhibir"
+    ]
+  },
+  {
+    id: "titanshield-protector-funko-semirigido",
+    order: 39,
+    name: "TitanShield – Protector Semirrígido 0.020\" para Funko POP! de 4\" (Unidad)",
+    category: "Accesorios",
+    subcategory: "Protectores Funko",
+    language: "Inglés",
+    price: 3,
+    stock: 5,
+    imgs: [
+      "img/protectores-de-funkos-1.png",
+      "img/protectores-de-funkos-2.png",
+      "img/protectores-de-funkos-3.png",
+      "img/protectores-de-funkos-4.png",
+      "img/protectores-de-funkos-5.png",
+      "img/protectores-de-funkos-6.png"
+    ],
+    fallback: fallbackImg("TitanShield Protector\nFunko POP! 4\""),
+    specs: [
+      "Precio: $3 USD por unidad · Producto original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Grosor extra resistente de 0.020 in (0.5 mm) en plástico PET transparente libre de ácido y sin tóxicos",
+      "Medidas internas para cajas estándar de Funko POP! de 4 pulgadas (~162 mm x 118 mm x 92 mm / 6.4\" x 4.75\" x 3.75\")",
+      "Cuenta con película protectora despegable (peel-away film) para evitar rayones y huellas al armar, base autoajustable (Auto-Locking Base), pestaña Push-Lock y logo TitanShield grabado en la base"
+    ]
+  },
+  {
+    id: "funko-pop-animation-naruto-kakashi-182",
+    order: 40,
+    name: "Funko POP! Animation: Naruto Shippuden – Kakashi #182",
+    category: "Funkos",
+    subcategory: "Anime / Naruto",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-kakashi-naruto-1.png",
+      "img/funko-pop-kakashi-naruto-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Naruto\nKakashi #182"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición",
+      "Línea: Funko POP! Animation · Licencia oficial Shonen Jump / Naruto Shippuden · Número de caja: #182",
+      "Idioma de empaque: Inglés · Material: Vinilo coleccionable (~10 cm de alto)",
+      "Diseño clásico de Kakashi Hatake con su uniforme de Jōnin de Konoha, chaleco verde y banda ninja cubriendo su ojo izquierdo"
+    ]
+  },
+  {
+    id: "funko-pop-movies-jason-universe-2032",
+    order: 41,
+    name: "Funko POP! Movies: Jason Universe – Jason #2032",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-jason-1.png",
+      "img/funko-pop-jason-2.png",
+      "img/funko-pop-jason-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Jason Universe\nJason #2032"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición",
+      "Línea: Funko POP! Movies · Colección oficial Jason Universe · Número de caja: #2032",
+      "Idioma de empaque: Inglés · Material: Vinilo coleccionable (~4 pulgadas / ~10 cm de alto)",
+      "Figura de Jason Voorhees con su icónica máscara de hockey, chaqueta oscura y machete en mano"
+    ]
+  },
+  {
+    id: "funko-pop-animation-solo-leveling-choi-jong-in-2269",
+    order: 42,
+    name: "Funko POP! Animation: Solo Leveling – Choi Jong-In #2269",
+    category: "Funkos",
+    subcategory: "Anime / Solo Leveling",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-chai-jong-in-1.png",
+      "img/funko-pop-chai-jong-in-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Solo Leveling\nChoi Jong-In #2269"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición",
+      "Línea: Funko POP! Animation · Licencia oficial Solo Leveling · Número de caja: #2269",
+      "Idioma de empaque: Inglés · Material: Vinilo coleccionable (~10 cm de alto)",
+      "Diseño detallado de Choi Jong-In ('El Cazador Definitivo') con su traje blanco, gafas, capa roja y efecto translúcido de llamas"
+    ]
+  },
+  {
+    id: "funko-pop-deluxe-coraline-15th-anniversary",
+    order: 43,
+    name: "Funko POP! Deluxe: Coraline 15º Aniversario – Coraline in Tunnel #1643",
+    category: "Funkos",
+    subcategory: "Cine / Animación",
+    language: "Inglés",
+    price: 75,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-deluxe-coraline-15-aniversario-1.png",
+      "img/funko-pop-deluxe-coraline-15-aniversario-2.png",
+      "img/funko-pop-deluxe-coraline-15-aniversario-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Deluxe\nCoraline in Tunnel #1643"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Deluxe · Edición especial 15º Aniversario de Coraline (Laika) · Número de caja: #1643",
+      "Figura de vinilo coleccionable de tamaño Deluxe con Coraline gateando dentro del túnel colorido del Otro Mundo (con su impermeable/pijama amarillo con lunares y pasador de libélula)",
+      "En el reverso de la caja figura junto a otros lanzamientos de la línea como Spink & Forcible y Wybie Lovat (#1644)"
+    ]
+  },
+  {
+    id: "monopoly-panini-prizm-fifa-world-cup-26",
+    order: 44,
+    name: "Monopoly Panini Prizm: Copa Mundial de la FIFA 26™ (Juego de Mesa)",
+    category: "Coleccionables",
+    subcategory: "Fútbol / Mundial",
+    language: "Inglés",
+    price: 50,
+    stock: 2,
+    imgs: [
+      "img/monopoly-copa-del-mundo-1.png",
+      "img/monopoly-copa-del-mundo-2.png",
+      "img/monopoly-copa-del-mundo-3.png",
+      "img/monopoly-copa-del-mundo-4.png",
+      "img/monopoly-copa-del-mundo-5.png",
+      "img/monopoly-copa-del-mundo-6.png",
+      "img/monopoly-copa-del-mundo-7.png",
+      "img/monopoly-copa-del-mundo-8.png",
+      "img/monopoly-copa-del-mundo-9.png"
+    ],
+    fallback: fallbackImg("Monopoly Panini Prizm\nFIFA World Cup 26"),
+    specs: [
+      "Producto original y sellado de fábrica · Licencia oficial FIFA World Cup 26™ · Hasbro Games y Panini Prizm",
+      "Edad recomendada: 8+ años · 2 a 4 jugadores · Combina Monopoly clásico con tarjetas coleccionables Panini Prizm",
+      "Incluye tablero, 4 tokens de plástico (balones), 16 tarjetas Panini (1 pack de inicio de 8 tarjetas + 2 packs Prizm de 4 tarjetas), 16 tarjetas de partido histórico de la Copa Mundial, 7 tarjetas de Copa Mundial 26™, 13 tarjetas de Acción Decisiva, 3 dados (blanco, verde de ataque y rojo de defensa), 90 fichas de puntos de cartón e instrucciones",
+      "Posibilidad de encontrar tarjetas exclusivas de triplete y las ultrarraras White Money Blast"
+    ]
+  },
+  {
+    id: "funko-pop-movies-beetlejuice-2-bob-as-beetlejuice-1827",
+    order: 45,
+    name: "Funko POP! Movies: Beetlejuice 2 – Bob as Beetlejuice #1827",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-bob-as-beetlejuice-1.png",
+      "img/funko-pop-bob-as-beetlejuice-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Beetlejuice 2\nBob as Beetlejuice #1827"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición",
+      "Línea: Funko POP! Movies · Licencia oficial Beetlejuice Beetlejuice · Número de caja: #1827",
+      "Idioma de empaque: Inglés · Material: Vinilo coleccionable (~10 cm de alto)",
+      "Diseño de Bob con traje a rayas blanco y negro de Beetlejuice, corbata negra y etiqueta con su nombre 'Hello my name is BOB'"
+    ]
+  },
+  {
+    id: "funko-pop-tv-chucky-melted-1719",
+    order: 46,
+    name: "Funko POP! Television: Chucky – Chucky (Derretido) #1719",
+    category: "Funkos",
+    subcategory: "TV / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-chucky-derretido-1.png",
+      "img/funko-pop-chucky-derretido-2.png",
+      "img/funko-pop-chucky-derretido-3.png",
+      "img/funko-pop-chucky-derretido-4.png"
+    ],
+    fallback: fallbackImg("Funko POP! Chucky\nChucky Derretido #1719"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Television · Licencia oficial de la serie Chucky · Número de caja: #1719",
+      "Figura de vinilo coleccionable (~4 pulgadas / ~10 cm de alto) con el rostro parcialmente derretido, overol 'Good Guys', camiseta a rayas y jeringa en mano"
+    ]
+  },
+  {
+    id: "funko-pop-disney-suite-life-zack-cody-2-pack",
+    order: 47,
+    name: "Funko POP! Disney: The Suite Life of Zack & Cody – Paquete de 2 Figuras",
+    category: "Funkos",
+    subcategory: "Disney / TV",
+    language: "Inglés",
+    price: 40,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-doble-zack-y-cody-1.png",
+      "img/funko-pop-doble-zack-y-cody-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Disney\nZack & Cody 2-Pack"),
+    specs: [
+      "Producto original y sellado de fábrica en caja multipack con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Disney · Licencia oficial The Suite Life of Zack & Cody (Paquete de 2 figuras de vinilo)",
+      "Incluye las figuras coleccionables de Zack y Cody con sus atuendos clásicos de la serie"
+    ]
+  },
+  {
+    id: "funko-pop-animation-dora-the-explorer-2003",
+    order: 48,
+    name: "Funko POP! Animation: Dora la Exploradora – Dora #2003",
+    category: "Funkos",
+    subcategory: "Nickelodeon / Animación",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-dora-1.png",
+      "img/funko-pop-dora-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Dora\nDora #2003"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Nickelodeon / Dora la Exploradora · Número de caja: #2003",
+      "Figura de vinilo coleccionable (~10 cm de alto) con su camiseta rosa, mochila morada, short naranja y zapatillas blancas"
+    ]
+  },
+  {
+    id: "funko-pop-animation-dora-swiper-2005",
+    order: 49,
+    name: "Funko POP! Animation: Dora la Exploradora – Swiper #2005",
+    category: "Funkos",
+    subcategory: "Nickelodeon / Animación",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-zorro-1.png",
+      "img/funko-pop-zorro-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Dora\nSwiper #2005"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Nickelodeon / Dora la Exploradora · Número de caja: #2005",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Swiper con su antifaz y guantes azules"
+    ]
+  },
+  {
+    id: "funko-pop-movies-saw-jigsaw-1820",
+    order: 50,
+    name: "Funko POP! Movies: Saw – Jigsaw #1820",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-jigsaw-1.png",
+      "img/funko-pop-jigsaw-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Saw\nJigsaw #1820"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Saw · Número de caja: #1820",
+      "Figura de vinilo coleccionable (~10 cm de alto) con túnica negra con detalles rojos, guantes negros y cuchilla/herramienta en mano"
+    ]
+  },
+  {
+    id: "funko-pop-animation-spy-x-family-anya-forger-1949",
+    order: 51,
+    name: "Funko POP! Animation: SPY x FAMILY – Anya Forger #1949",
+    category: "Funkos",
+    subcategory: "Anime / SPY x FAMILY",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-anya-forger-1.png",
+      "img/funko-pop-anya-forger-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! SPY x FAMILY\nAnya Forger #1949"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial SPY x FAMILY · Número de caja: #1949",
+      "Figura de vinilo coleccionable (~10 cm de alto) con su característico cabello rosado y adornos negros/dorados, uniforme escolar de la Academia Eden y medias blancas"
+    ]
+  },
+  {
+    id: "pokemon-tcg-charizard-ex-super-premium-collection",
+    order: 52,
+    name: "Pokémon TCG: Charizard ex Super-Premium Collection (Caja Sellada)",
+    category: "Cartas Coleccionables",
+    subcategory: "Pokémon",
+    language: "Inglés",
+    price: 225,
+    stock: 1,
+    imgs: [
+      "img/pokemon-charizard-ex-super-premium-collection-1.png",
+      "img/pokemon-charizard-ex-super-premium-collection-2.png",
+      "img/pokemon-charizard-ex-super-premium-collection-3.png",
+      "img/pokemon-charizard-ex-super-premium-collection-4.png",
+      "img/pokemon-charizard-ex-super-premium-collection-5.png",
+      "img/pokemon-charizard-ex-super-premium-collection-6.png",
+      "img/pokemon-charizard-ex-super-premium-collection-7.png"
+    ],
+    fallback: fallbackImg("Pokémon TCG Charizard ex\nSuper-Premium Collection"),
+    specs: [
+      "Producto 100% original y sellado de fábrica · Licencia oficial Pokémon TCG · Idioma: Inglés · Edad recomendada: 6+ años",
+      "Incluye 1 carta promocional foil de Charizard ex (SVP EN 161 · 330 HP) + 2 cartas foil de Charmander y Charmeleon",
+      "Incluye 1 figura exhibidora de Charizard con efectos de llama translúcidos diseñada para sostener y proteger tu carta favorita",
+      "Contiene 10 sobres (booster packs) de expansiones de Pokémon TCG + 1 carta de código para Pokémon TCG Live · Aplica a Envío GRATIS por promoción de diciembre"
+    ]
+  },
+  {
+    id: "funko-pop-deluxe-black-adam-on-throne-1239",
+    order: 53,
+    name: "Funko POP! Deluxe: Black Adam – Black Adam on Throne #1239",
+    category: "Funkos",
+    subcategory: "DC / Cine",
+    language: "Inglés",
+    price: 35,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-black-adam-1.png",
+      "img/funko-pop-black-adam-2.png",
+      "img/funko-pop-black-adam-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Deluxe\nBlack Adam on Throne #1239"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Deluxe · Licencia oficial DC / Black Adam · Número de caja: #1239",
+      "Figura de vinilo coleccionable (~13 cm / 5.2 pulgadas de alto) sentado en su trono esculpido con traje negro, rayo dorado y botas/brazaletes dorados"
+    ]
+  },
+  {
+    id: "funko-pop-rides-star-wars-mandalorian-n1-starfighter-grogu-592",
+    order: 54,
+    name: "Funko POP! Rides: Star Wars – The Mandalorian in N1 Starfighter with Grogu #592 (Amazon Exclusive)",
+    category: "Funkos",
+    subcategory: "Star Wars",
+    language: "Inglés",
+    price: 50,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-rides-the-mandalorian-n1-starfighter-1.png",
+      "img/funko-pop-rides-the-mandalorian-n1-starfighter-2.png",
+      "img/funko-pop-rides-the-mandalorian-n1-starfighter-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Rides Star Wars\nMando & Grogu #592"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Rides / Bobble-Head · Licencia oficial Star Wars / The Mandalorian · Número de caja: #592 · Edición Amazon Exclusive (Hyperspace Heroes)",
+      "Incluye a Din Djarin (The Mandalorian) pilotando su caza estelar N-1 plateado con detalles desgastados y a Grogu asomándose desde su cúpula transparente en la parte trasera",
+      "Montado sobre base negra con logotipo de Star Wars, ideal para vitrina de colección"
+    ]
+  },
+  {
+    id: "funko-pop-art-covers-harry-potter-hufflepuff-03",
+    order: 55,
+    name: "Funko POP! Art Covers: Harry Potter – Hufflepuff #03 (Funko Exclusive)",
+    category: "Funkos",
+    subcategory: "Harry Potter",
+    language: "Inglés",
+    price: 40,
+    stock: 1,
+    imgs: [
+      "img/pop-art-covers-hufflepuff-1.png",
+      "img/pop-art-covers-hufflepuff-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Art Covers\nHufflepuff #03"),
+    specs: [
+      "Producto original y sellado de fábrica · Edición Funko Exclusive · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Art Covers · Licencia oficial Wizarding World / Harry Potter · Número de serie: #03",
+      "Incluye estuche acrílico/protector rígido con fondo ilustrado del escudo de Hufflepuff y figura de vinilo del tejón mascota sobre base negra"
+    ]
+  },
+  {
+    id: "funko-pop-black-panther-wakanda-forever-shuri-1173",
+    order: 56,
+    name: "Funko POP! Marvel: Black Panther Wakanda Forever – Shuri (con Gafas) #1173",
+    category: "Funkos",
+    subcategory: "Marvel",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-shuri-1.png",
+      "img/funko-pop-shuri-2.png",
+      "img/funko-pop-shuri-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Marvel\nShuri #1173"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Marvel / Bobble-Head · Licencia oficial Black Panther: Wakanda Forever · Número de caja: #1173",
+      "Figura de vinilo coleccionable (~10 cm de alto) con gafas oscuras, traje morado/oscuro y zapatillas blancas"
+    ]
+  },
+  {
+    id: "funko-pop-black-panther-wakanda-forever-shuri-1173-diamond",
+    order: 57,
+    name: "Funko POP! Marvel: Black Panther Wakanda Forever – Shuri (Diamond Collection · BoxLunch Exclusive) #1173",
+    category: "Funkos",
+    subcategory: "Marvel",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-shuri-diamante-1.png",
+      "img/funko-pop-shuri-diamante-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Marvel\nShuri Diamond #1173"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Marvel / Bobble-Head · Edición Diamond Collection · BoxLunch Exclusive · Número de caja: #1173",
+      "Acabado brillante con destellos tipo diamante sobre la figura de Shuri con gafas oscuras, traje morado/oscuro y zapatillas"
+    ]
+  },
+  {
+    id: "funko-pop-disney-pinocchio-wood-1029",
+    order: 58,
+    name: "Funko POP! Disney: Pinocchio – Wood (Hot Topic Exclusive) #1029",
+    category: "Funkos",
+    subcategory: "Disney / Clásicos",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-pinocho-madera-1.png",
+      "img/funko-pop-pinocho-madera-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Disney\nPinocchio Wood #1029"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Disney · Licencia oficial Pinocchio · Hot Topic Exclusive · Número de caja: #1029",
+      "Figura de vinilo coleccionable con acabado tipo madera tallada (~10 cm de alto) sosteniendo su libro"
+    ]
+  },
+  {
+    id: "funko-pop-trading-cards-lebron-james-lakers-02",
+    order: 59,
+    name: "Funko POP! Trading Cards: NBA Panini Prizm – LeBron James (Los Angeles Lakers) #02",
+    category: "Funkos",
+    subcategory: "NBA / Deportes",
+    language: "Inglés",
+    price: 45,
+    stock: 1,
+    imgs: [
+      "img/pop-trading-cards-lebron-james-1.png",
+      "img/pop-trading-cards-lebron-james-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Trading Cards\nLeBron James #02"),
+    specs: [
+      "Producto original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Trading Cards · Licencia oficial NBA / Los Angeles Lakers y Panini Prizm · Número de serie: #02",
+      "Incluye estuche protector acrílico/plástico rígido con fondo de tarjeta Panini Prizm de LeBron James (#23) y figura de vinilo sosteniendo un balón de básquetbol sobre base negra"
+    ]
+  },
+  {
+    id: "funko-pop-jumbo-pokemon-lapras-867",
+    order: 60,
+    name: "Funko POP! Games: Pokémon – Lapras Jumbo (Target Exclusive) #867",
+    category: "Funkos",
+    subcategory: "Pokémon",
+    language: "Inglés",
+    price: 75,
+    stock: 1,
+    imgs: [
+      "img/pop-jumbo-lapras-1.png",
+      "img/pop-jumbo-lapras-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Jumbo\nPokémon Lapras #867"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Games · Edición Jumbo (~25 cm / 10 pulgadas) · Target Exclusive · Número de caja: #867",
+      "Figura de vinilo coleccionable de Lapras con su caparazón gris/rosado, ideal como pieza central de colección"
+    ]
+  },
+  {
+    id: "funko-pop-jumbo-gremlins-gizmo-3d-glasses-1149",
+    order: 61,
+    name: "Funko POP! Movies: Gremlins – Gizmo with 3D Glasses Jumbo (Walmart Exclusive) #1149",
+    category: "Funkos",
+    subcategory: "Cine / Clásicos",
+    language: "Inglés",
+    price: 75,
+    stock: 1,
+    imgs: [
+      "img/pop-jumbo-gizmo-with-3d-glasses-1.png",
+      "img/pop-jumbo-gizmo-with-3d-glasses-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Jumbo\nGizmo 3D Glasses #1149"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Edición Jumbo (~25 cm / 10 pulgadas) · Walmart Exclusive · Número de caja: #1149",
+      "Figura de vinilo coleccionable de Gizmo (Gremlins) sosteniendo sus clásicas gafas 3D con lentes rojo y azul"
+    ]
+  },
+  {
+    id: "funko-pop-movies-carrie-black-light-1436",
+    order: 62,
+    name: "Funko POP! Movies: Carrie – Carrie (Black Light · Entertainment Earth Exclusive) #1436",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-carrie-black-light-1.png",
+      "img/funko-pop-carrie-black-light-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nCarrie Black Light #1436"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Edición Black Light (reactiva a luz negra UV) · Entertainment Earth Exclusive Limited Edition · Número de caja: #1436",
+      "Figura de vinilo coleccionable (~10 cm de alto) con acabado neón en tonos fucsia, amarillo, naranja y morado"
+    ]
+  },
+  {
+    id: "loungefly-blackpink-shut-down-mini-backpack",
+    order: 63,
+    name: "Funko / Loungefly: BLACKPINK – Shut Down Mini Backpack",
+    category: "Coleccionables",
+    subcategory: "Música / K-Pop",
+    language: "Inglés",
+    price: 75,
+    stock: 1,
+    imgs: [
+      "img/loungefly-black-pink-1.png",
+      "img/loungefly-black-pink-2.png",
+      "img/loungefly-black-pink-3.png",
+      "img/loungefly-black-pink-4.png"
+    ],
+    fallback: fallbackImg("Loungefly BLACKPINK\nShut Down Mini Backpack"),
+    specs: [
+      "Producto original y sellado de fábrica · Licencia oficial BLACKPINK / Funko Pop! by Loungefly · Idioma de empaque: Inglés",
+      "Diseño blanco con ilustración estilo Funko Pop! de las cuatro integrantes en el bolsillo frontal, placa metálica con el logo de BLACKPINK y estampado 'Shut Down' en el lateral",
+      "Dimensiones aproximadas: 11.5\" de alto x 8.25\" de ancho x 4\" de profundidad (~29 x 21 x 10 cm)",
+      "Incluye compartimento principal con doble cierre, bolsillo frontal con cremallera, bolsillos laterales, asa superior y correas ajustables blancas"
+    ]
+  },
+  {
+    id: "funko-pop-deluxe-one-piece-buggy-the-clown-1740",
+    order: 64,
+    name: "Funko POP! Deluxe: One Piece – Buggy the Clown (2024 Fall Convention Limited Edition) #1740",
+    category: "Funkos",
+    subcategory: "Anime / One Piece",
+    language: "Inglés",
+    price: 45,
+    stock: 1,
+    imgs: [
+      "img/pop-deluxe-buggy-the-clown-1.png",
+      "img/pop-deluxe-buggy-the-clown-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Deluxe\nBuggy the Clown #1740"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Deluxe · Licencia oficial One Piece · Edición 2024 Fall Convention Limited Edition · Número de caja: #1740",
+      "Figura de vinilo coleccionable de tamaño Deluxe con Buggy the Clown sentado en su trono con su sombrero pirata y capa"
+    ]
+  },
+  {
+    id: "loungefly-one-piece-thousand-sunny-figural-crossbody-bag",
+    order: 65,
+    name: "Loungefly: One Piece – Thousand Sunny Ship Figural Crossbody Bag",
+    category: "Coleccionables",
+    subcategory: "Anime / One Piece",
+    language: "Inglés",
+    price: 125,
+    stock: 1,
+    imgs: [
+      "img/loungefly-one-piececrossbody-bag-1.png",
+      "img/loungefly-one-piececrossbody-bag-2.png",
+      "img/loungefly-one-piececrossbody-bag-3.png",
+      "img/loungefly-one-piececrossbody-bag-4.png",
+      "img/loungefly-one-piececrossbody-bag-5.png",
+      "img/loungefly-one-piececrossbody-bag-6.png"
+    ],
+    fallback: fallbackImg("Loungefly One Piece\nThousand Sunny Crossbody"),
+    specs: [
+      "Producto original y sellado de fábrica · Licencia oficial One Piece / Loungefly · Idioma de empaque: Inglés",
+      "Bolso bandolera figurativo en cuero sintético con forma del barco Thousand Sunny, detalles en relieve, velas y banderas piratas",
+      "Incluye correa ajustable y desmontable en tono rojo/vino con herrajes metálicos dorados y placa metálica One Piece x Loungefly",
+      "Aplica a Envío GRATIS por promoción de diciembre (compras desde $100 USD)"
+    ]
+  },
+  {
+    id: "funko-pop-animation-one-piece-koby-1943",
+    order: 66,
+    name: "Funko POP! Animation: One Piece – Koby (2025 Animation Expo Limited Edition) #1943",
+    category: "Funkos",
+    subcategory: "Anime / One Piece",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-koby-1.png",
+      "img/funko-pop-koby-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! One Piece\nKoby #1943"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial One Piece · Edición 2025 Animation Expo Limited Edition · Número de caja: #1943",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Koby con cabello rosado, gafas sobre la frente, uniforme blanco/azul y cicatriz"
+    ]
+  },
+  {
+    id: "funko-pop-animation-naruto-suigetsu-hozuki-sword-1848",
+    order: 67,
+    name: "Funko POP! Animation: Naruto Shippuden – Suigetsu Hozuki with Sword (Funko Exclusive) #1848",
+    category: "Funkos",
+    subcategory: "Anime / Naruto",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-suigetsu-ozuki-with-sword-1.png",
+      "img/funko-pop-suigetsu-ozuki-with-sword-2.png",
+      "img/funko-pop-suigetsu-ozuki-with-sword-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Naruto\nSuigetsu Hozuki #1848"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Naruto Shippuden · Funko Exclusive · Número de caja: #1848",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Suigetsu Hozuki con capa de Akatsuki y espada"
+    ]
+  },
+  {
+    id: "funko-pop-animation-naruto-rin-nohara-1658",
+    order: 68,
+    name: "Funko POP! Animation: Naruto Shippuden – Rin Nohara #1658",
+    category: "Funkos",
+    subcategory: "Anime / Naruto",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-pop-rin-nohara-1.png",
+      "img/funko-pop-rin-nohara-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Naruto\nRin Nohara #1658"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Naruto Shippuden · Número de caja: #1658",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Rin Nohara con banda ninja de Konoha, marcas moradas en las mejillas y delantal blanco"
+    ]
+  },
+  {
+    id: "funko-pop-movies-the-electric-state-herman-robot-1741",
+    order: 69,
+    name: "Funko POP! Movies: The Electric State – Herman (Robot) #1741",
+    category: "Funkos",
+    subcategory: "Cine / Sci-Fi",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-herman-robot-1.png",
+      "img/funko-herman-robot-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nHerman Robot #1741"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Netflix / The Electric State · Número de caja: #1741",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Herman con cuerpo robótico azul y gris, pantalla facial con expresión pixelada y mano saludando"
+    ]
+  },
+  {
+    id: "funko-pop-movies-bride-of-chucky-1249",
+    order: 70,
+    name: "Funko POP! Movies: Bride of Chucky – Chucky #1249",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-chucky-cara-cortada-1.png",
+      "img/funko-chucky-cara-cortada-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nBride of Chucky #1249"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Bride of Chucky · Número de caja: #1249",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Chucky con rostro cosido y cicatrices, grapas en el cabello, overol 'Good Guys' rasgado y hacha en mano"
+    ]
+  },
+  {
+    id: "funko-pop-rocks-aerosmith-joe-perry-white-guitar-476",
+    order: 71,
+    name: "Funko POP! Rocks: Aerosmith – Joe Perry with White Guitar #476",
+    category: "Funkos",
+    subcategory: "Música / Rock",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-joe-perry-with-white-guitar-1.png",
+      "img/funko-joe-perry-with-white-guitar-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Rocks\nJoe Perry #476"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Rocks · Licencia oficial Aerosmith · Número de caja: #476",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Joe Perry con chaqueta negra, collar dorado y guitarra eléctrica blanca"
+    ]
+  },
+  {
+    id: "funko-pop-movies-the-exorcist-regan-203",
+    order: 72,
+    name: "Funko POP! Movies: The Exorcist – Regan #203",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-regan-1.png",
+      "img/funko-regan-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nThe Exorcist Regan #203"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial The Exorcist · Número de caja: #203",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Regan con camisón celeste, detalles de poseída y acabado clásico de terror"
+    ]
+  },
+  {
+    id: "funko-pop-movies-motel-hell-vincent-smith-1737",
+    order: 73,
+    name: "Funko POP! Movies: Motel Hell – Vincent Smith #1737",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-vincent-smith-1.png",
+      "img/funko-vincent-smith-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nVincent Smith #1737"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Motel Hell · Número de caja: #1737",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Vincent Smith con máscara de cerdo, camisa a cuadros roja y negra, overol azul y motosierra"
+    ]
+  },
+  {
+    id: "funko-pop-movies-chucky-tiffany-heart-box-1727",
+    order: 74,
+    name: "Funko POP! Movies: Chucky – Tiffany with Heart Box (Valentine) #1727",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-tiffany-corazon-1.png",
+      "img/funko-tiffany-corazon-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nTiffany Heart Box #1727"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Chucky · Edición Valentine · Número de caja: #1727",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Tiffany con chaqueta de cuero negra, vestido rojo y caja de chocolates en forma de corazón"
+    ]
+  },
+  {
+    id: "funko-pop-retro-toys-monster-high-ghoulia-yelps-154",
+    order: 75,
+    name: "Funko POP! Retro Toys: Monster High – Ghoulia Yelps (Mattel 80) #154",
+    category: "Funkos",
+    subcategory: "Monster High / Retro",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-ghoulia-yelps-1.png",
+      "img/funko-ghoulia-yelps-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Retro Toys\nGhoulia Yelps #154"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Retro Toys · Licencia oficial Monster High (Mattel 80) · Número de caja: #154",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Ghoulia Yelps con gafas blancas, cabello celeste y detalles en rojo/negro"
+    ]
+  },
+  {
+    id: "funko-pop-movies-abigail-bloody-1582",
+    order: 76,
+    name: "Funko POP! Movies: Abigail – Abigail (Bloody) #1582",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-abigail-blody-1.png",
+      "img/funko-abigail-blody-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nAbigail Bloody #1582"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Abigail · Número de caja: #1582",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Abigail con tutú blanco, zapatillas y acabado ensangrentado"
+    ]
+  },
+  {
+    id: "funko-kpop-demon-hunters-series-1-bundle",
+    order: 77,
+    name: "Funko POP! KPop Demon Hunters – Series 1 Bundle (Set de 5 Figuras)",
+    category: "Funkos",
+    subcategory: "Música / K-Pop",
+    language: "Inglés",
+    price: 125,
+    stock: 1,
+    imgs: [
+      "img/funko-kpop-demon-hunters-series1-bundle-1.png"
+    ],
+    fallback: fallbackImg("Funko POP! KPop\nDemon Hunters Bundle"),
+    specs: [
+      "Producto original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Línea: Funko POP! · Set/Bundle especial Series 1 de KPop Demon Hunters",
+      "Incluye 5 figuras coleccionables de vinilo: 3 cazadoras con armas, 1 integrante con gafas rosadas y 1 figura de tigre azul con pájaro y maceta",
+      "Aplica a Envío GRATIS por promoción de diciembre (compras desde $100 USD)"
+    ]
+  },
+  {
+    id: "funko-pop-animation-naruto-sakura-haruno-paw-2054",
+    order: 78,
+    name: "Funko POP! Animation: Naruto Shippuden – Sakura Haruno (Sasuke's Paw Encyclopedia) #2054 (2025 Fall Convention Limited Edition)",
+    category: "Funkos",
+    subcategory: "Anime / Naruto",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-sakura-haruno-1.png",
+      "img/funko-sakura-haruno-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Naruto\nSakura Haruno #2054"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Naruto Shippuden · Funko Exclusive 2025 Fall Convention Limited Edition · Número de caja: #2054",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Sakura Haruno con orejas de gato blancas, ojos de corazón rosados y pose clásica"
+    ]
+  },
+  {
+    id: "funko-pop-movies-friday-the-13th-jason-voorhees-01",
+    order: 79,
+    name: "Funko POP! Movies: Friday the 13th – Jason Voorhees #01",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-jason-voorhees-1.png",
+      "img/funko-jason-voorhees-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nJason Voorhees #01"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Friday the 13th · Número de caja: #01",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Jason Voorhees con máscara de hockey desgastada, chaqueta café y machete ensangrentado"
+    ]
+  },
+  {
+    id: "funko-pop-animation-naruto-uzumaki-727",
+    order: 80,
+    name: "Funko POP! Animation: Naruto Shippuden – Naruto Uzumaki #727",
+    category: "Funkos",
+    subcategory: "Anime / Naruto",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-naruto-uzumaki-1.png",
+      "img/funko-naruto-uzumaki-2.png",
+      "img/funko-naruto-uzumaki-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Naruto\nNaruto Uzumaki #727"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Shonen Jump / Naruto Shippuden · Número de caja: #727",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Naruto Uzumaki corriendo con pose ninja, traje naranja con negro, banda de Konoha y nube de polvo"
+    ]
+  },
+  {
+    id: "funko-pop-animation-one-piece-luffy-gear-five-1607",
+    order: 81,
+    name: "Funko POP! Animation: One Piece – Luffy Gear Five #1607",
+    category: "Funkos",
+    subcategory: "Anime / One Piece",
+    language: "Inglés",
+    price: 35,
+    stock: 1,
+    imgs: [
+      "img/funko-luffy-gear-five-1.png",
+      "img/funko-luffy-gear-five-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! One Piece\nLuffy Gear Five #1607"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial One Piece · Número de caja: #1607",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Monkey D. Luffy en su transformación Gear Five con cabello blanco rizado, faja morada, nube de vapor translúcida y base de exhibición"
+    ]
+  },
+  {
+    id: "funko-pop-movies-elm-street-freddy-krueger-02",
+    order: 82,
+    name: "Funko POP! Movies: A Nightmare on Elm Street – Freddy Krueger #02",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-freddy-krueger-1.png",
+      "img/funko-freddy-krueger-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nFreddy Krueger #02"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial A Nightmare on Elm Street · Número de caja: #02",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Freddy Krueger con su sombrero fedora, suéter a rayas rojo y verde y su clásico guante con cuchillas"
+    ]
+  },
+  {
+    id: "funko-pop-games-league-of-legends-jhin-1081",
+    order: 83,
+    name: "Funko POP! Games: League of Legends – Jhin #1081",
+    category: "Funkos",
+    subcategory: "Videojuegos / League of Legends",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-jhin-1.png",
+      "img/funko-jhin-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Games\nJhin #1081"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Games · Licencia oficial League of Legends · Número de caja: #1081",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Jhin con su máscara blanca esculpida, traje dorado/morado, su arma y base de exhibición"
+    ]
+  },
+  {
+    id: "funko-pop-fifa-world-cup-26-mascots-set-3",
+    order: 84,
+    name: "Funko POP! Football: FIFA World Cup 26™ – Set de 3 Mascotas (Maple #82, Zayu #83 y Clutch #84)",
+    category: "Funkos",
+    subcategory: "Fútbol / Mundial",
+    language: "Inglés",
+    price: 60,
+    stock: 1,
+    imgs: [
+      "img/funko-mascotas-del-mundial-1.png"
+    ],
+    fallback: fallbackImg("Funko POP! FIFA 26\nSet 3 Mascotas"),
+    specs: [
+      "Producto original y sellado de fábrica · Licencia oficial FIFA World Cup 26™ · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Football · Set de 3 figuras de vinilo con sello oficial holográfico FIFA en caja",
+      "Incluye las 3 mascotas oficiales del Mundial 2026: Maple (#82 · alce), Zayu (#83 · jaguar) y Clutch (#84 · águila con base de exhibición)"
+    ]
+  },
+  {
+    id: "funko-pop-animation-one-piece-nico-robin-egghead-2137",
+    order: 85,
+    name: "Funko POP! Animation: One Piece – Nico Robin (Egghead Arc) #2137",
+    category: "Funkos",
+    subcategory: "Anime / One Piece",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-nico-robin-egghead-arc-1.png",
+      "img/funko-nico-robin-egghead-arc-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! One Piece\nNico Robin #2137"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial One Piece · Número de caja: #2137",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Nico Robin con su atuendo futurista de Egghead Arc, auriculares naranjas y botas moradas"
+    ]
+  },
+  {
+    id: "funko-pop-movies-it-pennywise-balloon-shelf-sitter-2030",
+    order: 86,
+    name: "Funko POP! Movies: IT Chapter One – Pennywise with Balloon (Shelf Sitter) #2030",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-pennywise-with-balloon-shelf-sitter-1.png",
+      "img/funko-pennywise-with-balloon-shelf-sitter-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nPennywise #2030"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial IT Chapter One · Edición Shelf Sitter (figura sentada en estante) · Número de caja: #2030",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Pennywise con su traje de payaso, ojos amarillos, sonrisa siniestra y globo rojo"
+    ]
+  },
+  {
+    id: "funko-pop-movies-fast-and-furious-dom-toretto-1993",
+    order: 87,
+    name: "Funko POP! Movies: Fast & Furious – Dom Toretto (Winning is Winning) #1993",
+    category: "Funkos",
+    subcategory: "Cine / Acción",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-dom-toretto-1.png",
+      "img/funko-dom-toretto-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nDom Toretto #1993"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Fast & Furious · Número de caja: #1993",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Dominic Toretto con camiseta negra sin mangas, cadena plateada, pantalón vino y globo de texto con su icónica frase: \"It don't matter if you win by an inch or a mile, winning is winning.\""
+    ]
+  },
+  {
+    id: "funko-pop-disney-lilo-and-stitch-with-balloon-1709",
+    order: 88,
+    name: "Funko POP! Disney: Lilo & Stitch – Stitch with Balloon #1709",
+    category: "Funkos",
+    subcategory: "Disney / Clásicos",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-stitch-with-balloon-1.png",
+      "img/funko-stitch-with-balloon-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Disney\nStitch with Balloon #1709"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Disney · Licencia oficial Lilo & Stitch · Número de caja: #1709",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Stitch de cabeza, enredado con un globo rojo en forma de corazón y base transparente de exhibición"
+    ]
+  },
+  {
+    id: "funko-pop-disney-pixar-cars-lightning-mcqueen-leaping-1800",
+    order: 89,
+    name: "Funko POP! Disney Pixar: Cars – Lightning McQueen (Leaping · Special Edition) #1800",
+    category: "Funkos",
+    subcategory: "Disney / Pixar",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-lightning-mcqueen-1.png",
+      "img/funko-lightning-mcqueen-2.png",
+      "img/funko-lightning-mcqueen-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Cars\nLightning McQueen #1800"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Disney Pixar Cars · Special Edition · Número de caja: #1800",
+      "Figura de vinilo coleccionable del Rayo McQueen (#95 · Rust-eze) saltando con base azul de impacto"
+    ]
+  },
+  {
+    id: "funko-pop-movies-ghost-face-heart-box-valentine-1725",
+    order: 90,
+    name: "Funko POP! Movies: Scream – Ghost Face with Heart Box (Valentine) #1725",
+    category: "Funkos",
+    subcategory: "Cine / Terror",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-ghost-face-with-heart-box-1.png",
+      "img/funko-ghost-face-with-heart-box-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Movies\nGhost Face Valentine #1725"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movies · Licencia oficial Ghost Face · Edición Valentine · Número de caja: #1725",
+      "Figura de vinilo coleccionable (~10 cm de alto) en tonos rojo y rosado sosteniendo una caja de chocolates en forma de corazón atravesada"
+    ]
+  },
+  {
+    id: "funko-pop-racing-red-bull-max-verstappen-holding-helmet-17",
+    order: 91,
+    name: "Funko POP! Racing: Oracle Red Bull Racing – Max Verstappen (Holding Helmet) #17",
+    category: "Funkos",
+    subcategory: "Fórmula 1",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-max-verstappen-holding-helmet-1.png",
+      "img/funko-max-verstappen-holding-helmet-2.png",
+      "img/funko-max-verstappen-holding-helmet-3.png",
+      "img/funko-max-verstappen-holding-helmet-4.png"
+    ],
+    fallback: fallbackImg("Funko POP! Racing\nMax Verstappen #17"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Racing · Licencia oficial Oracle Red Bull Racing / Fórmula 1 · Número de caja: #17",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Max Verstappen con mono de carrera azul oscuro y sosteniendo su casco oficial"
+    ]
+  },
+  {
+    id: "funko-pop-wwe-bray-wyatt-deco-199",
+    order: 92,
+    name: "Funko POP! WWE: Bray Wyatt (Deco) #199",
+    category: "Funkos",
+    subcategory: "WWE",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-bray-wyatt-deco-1.png",
+      "img/funko-bray-wyatt-deco-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! WWE\nBray Wyatt Deco #199"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! WWE · Licencia oficial WWE · Número de caja: #199",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Bray Wyatt con pintura facial azul y celeste, ojos rosados y atuendo oscuro"
+    ]
+  },
+  {
+    id: "funko-pop-animation-death-note-l-2381",
+    order: 93,
+    name: "Funko POP! Animation: Death Note – L (en Sillón) #2381",
+    category: "Funkos",
+    subcategory: "Anime / Death Note",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-L-1.png",
+      "img/funko-L-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Death Note\nL #2381"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Death Note · Número de caja: #2381",
+      "Figura de vinilo coleccionable (~10 cm de alto) de L sentado descalzo en su característico sillón a rayas rojas y negras, sosteniendo una taza blanca"
+    ]
+  },
+  {
+    id: "funko-pop-wwe-hulk-hogan-wolfpac-167",
+    order: 94,
+    name: "Funko POP! WWE: Hulk Hogan (Wolfpac / nWo) #167",
+    category: "Funkos",
+    subcategory: "WWE",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/funko-hulk-hogan-wolfpac-1.png",
+      "img/funko-hulk-hogan-wolfpac-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! WWE\nHulk Hogan Wolfpac #167"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! WWE · Licencia oficial WWE / nWo Wolfpac · Número de caja: #167",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Hulk Hogan con bandana y camiseta negra con logo rojo nWo, gafas blancas y sosteniendo el campeonato mundial nWo"
+    ]
+  },
+  {
+    id: "funko-pop-animation-chainsaw-man-bomb-2351",
+    order: 95,
+    name: "Funko POP! Animation: Chainsaw Man – The Movie: Reze Arc – Bomb (Special Edition) #2351",
+    category: "Funkos",
+    subcategory: "Anime / Chainsaw Man",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/funko-bomb-blast-1.png",
+      "img/funko-bomb-blast-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Chainsaw Man\nBomb #2351"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Chainsaw Man: The Movie – Reze Arc · Special Edition · Número de caja: #2351",
+      "Figura de vinilo coleccionable de Bomb con cabeza de bomba metálica, efectos de explosión en las manos y base de impacto"
+    ]
+  },
+  {
+    id: "funko-pop-television-house-md-dr-gregory-house-1842",
+    order: 96,
+    name: "Funko POP! Television: House M.D. – Dr. Gregory House #1842",
+    category: "Funkos",
+    subcategory: "TV / Series",
+    language: "Inglés",
+    price: 35,
+    stock: 1,
+    imgs: [
+      "img/funko-dr-gregory-house-1.png",
+      "img/funko-dr-gregory-house-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! House M.D.\nDr. Gregory House #1842"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Television · Licencia oficial House M.D. · Número de caja: #1842",
+      "Figura de vinilo coleccionable (~10 cm de alto) del Dr. Gregory House con saco azul marino, camisa celeste, bastón y pose característica"
+    ]
+  },
+  {
+    id: "funko-pop-rocks-guns-n-roses-slash-november-rain-513",
+    order: 97,
+    name: "Funko POP! Rocks: Guns N' Roses – Slash (November Rain) #513",
+    category: "Funkos",
+    subcategory: "Música / Rock",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/pop-slash-november-rain-1.png",
+      "img/pop-slash-november-rain-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Rocks\nSlash #513"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Rocks · Licencia oficial Guns N' Roses · Número de caja: #513",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Slash en su icónico look de November Rain con melena rizada, gafas de sol, piercing en la nariz, collar de calavera, chaqueta de cuero negra y guitarra eléctrica"
+    ]
+  },
+  {
+    id: "funko-pop-animation-bluey-jumping-flocked-2524",
+    order: 98,
+    name: "Funko POP! Animation: Bluey – Bluey Jumping (Flocked · Special Edition) #2524",
+    category: "Funkos",
+    subcategory: "Animación / Bluey",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/pop-bluey-jumping-flocked-1.png",
+      "img/pop-bluey-jumping-flocked-2.png",
+      "img/pop-bluey-jumping-flocked-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Bluey\nJumping Flocked #2524"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Bluey · Edición Flocked (acabado aterciopelado) · Special Edition · Número de caja: #2524",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Bluey saltando con brazos abiertos, sonrisa alegre y base transparente de exhibición"
+    ]
+  },
+  {
+    id: "funko-pop-disney-beauty-and-the-beast-belle-mirror-1132",
+    order: 99,
+    name: "Funko POP! Disney: Beauty and the Beast 30th – Belle Holding Mirror #1132",
+    category: "Funkos",
+    subcategory: "Disney / Clásicos",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/pop-belle-holding-mirror-1.png",
+      "img/pop-belle-holding-mirror-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Disney\nBelle Mirror #1132"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Disney · Edición 30º Aniversario de Beauty and the Beast · Número de caja: #1132",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Bella con su vestido azul y delantal blanco sosteniendo el espejo mágico"
+    ]
+  },
+  {
+    id: "funko-pop-rocks-michael-jackson-bad-tour-507",
+    order: 100,
+    name: "Funko POP! Rocks: Michael Jackson (Bad Tour) #507",
+    category: "Funkos",
+    subcategory: "Música / Michael Jackson",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/pop-michael-jackson-bad-tour-1.png",
+      "img/pop-michael-jackson-bad-tour-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Rocks\nMichael Jackson #507"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Rocks · Licencia oficial Michael Jackson · Número de caja: #507",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Michael Jackson con chaqueta plateada, pantalón negro con hebillas y micrófono"
+    ]
+  },
+  {
+    id: "funko-pop-rides-chainsaw-man-and-beam-147",
+    order: 101,
+    name: "Funko POP! Rides Deluxe: Chainsaw Man – The Movie: Reze Arc – Chainsaw Man & Beam #147",
+    category: "Funkos",
+    subcategory: "Anime / Chainsaw Man",
+    language: "Inglés",
+    price: 45,
+    stock: 1,
+    imgs: [
+      "img/pop-deluxe-chainsawman-beam-1.png",
+      "img/pop-deluxe-chainsawman-beam-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Rides\nChainsaw Man & Beam #147"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Rides Deluxe · Licencia oficial Chainsaw Man: The Movie – Reze Arc · Número de caja: #147",
+      "Figura de vinilo coleccionable de tamaño Deluxe con Chainsaw Man montado sobre Beam (Shark Fiend) sujetando las cadenas como riendas"
+    ]
+  },
+  {
+    id: "funko-bitty-pop-rides-star-wars-han-solo-millennium-falcon-321",
+    order: 102,
+    name: "Funko Bitty POP! Rides: Star Wars – Han Solo and The Millennium Falcon #321",
+    category: "Funkos",
+    subcategory: "Star Wars",
+    language: "Inglés",
+    price: 15,
+    stock: 1,
+    imgs: [
+      "img/bitty-pop-rides-han-solo-and-the-millenium-falcon-1.png",
+      "img/bitty-pop-rides-han-solo-and-the-millenium-falcon-2.png",
+      "img/bitty-pop-rides-han-solo-and-the-millenium-falcon-3.png",
+      "img/bitty-pop-rides-han-solo-and-the-millenium-falcon-4.png",
+      "img/bitty-pop-rides-han-solo-and-the-millenium-falcon-5.png"
+    ],
+    fallback: fallbackImg("Bitty POP! Rides\nHan Solo & Falcon #321"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko Bitty POP! Rides · Licencia oficial Star Wars · Número de caja: #321",
+      "Incluye mini figura Bitty POP! exclusiva de Han Solo (~2.54 cm / 1 pulgada) en su estuche y nave Millennium Falcon (~6.35 cm / 2.5 pulgadas) para exhibirla en la cabina"
+    ]
+  },
+  {
+    id: "funko-pop-star-wars-rebels-ezra-bridger-696",
+    order: 103,
+    name: "Funko POP! Star Wars Rebels – Ezra Bridger (Toy Temple Exclusive) #696",
+    category: "Funkos",
+    subcategory: "Star Wars",
+    language: "Inglés",
+    price: 20,
+    stock: 1,
+    imgs: [
+      "img/pop-ezra-bridger-1.png",
+      "img/pop-ezra-bridger-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Star Wars\nEzra Bridger #696"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Star Wars / Bobblehead · Licencia oficial Star Wars Rebels · Limited Edition Toy Temple Exclusive · Número de caja: #696",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Ezra Bridger con cicatrices en la mejilla, traje naranja con gris, pose de acción y base negra con logotipo de Star Wars"
+    ]
+  },
+  {
+    id: "funko-pop-animation-boruto-chakra-blade-glow-chase-1383",
+    order: 104,
+    name: "Funko POP! Animation: Boruto – Boruto with Chakra Blade (Glow Chase · AAA Anime Exclusive) #1383",
+    category: "Funkos",
+    subcategory: "Anime / Boruto",
+    language: "Inglés",
+    price: 30,
+    stock: 1,
+    imgs: [
+      "img/pop-boruto-chase-chakra-blade-1.png",
+      "img/pop-boruto-chase-chakra-blade-2.png",
+      "img/pop-boruto-chase-chakra-blade-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Boruto\nChakra Blade Chase #1383"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial Boruto: Naruto Next Generations · Limited Glow Chase Edition (AAA Anime Exclusive) · Número de caja: #1383",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Boruto Uzumaki con banda ninja de Konoha y espada de chakra que brilla en la oscuridad (Glow in the Dark)"
+    ]
+  },
+  {
+    id: "funko-pop-star-wars-princess-leia-595",
+    order: 105,
+    name: "Funko POP! Star Wars: Episode IV A New Hope – Princess Leia #595",
+    category: "Funkos",
+    subcategory: "Star Wars",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/pop-princess-leaia-star-wars-1.png",
+      "img/pop-princess-leaia-star-wars-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Star Wars\nPrincess Leia #595"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Star Wars / Bobble-Head · Licencia oficial Star Wars: Episode IV A New Hope · Número de caja: #595",
+      "Figura de vinilo coleccionable (~10 cm de alto) de la Princesa Leia con su icónico vestido blanco, peinado clásico, bláster en mano y base negra con logotipo de Star Wars"
+    ]
+  },
+  {
+    id: "funko-pop-trading-cards-lebron-james-lakers-02-v2",
+    order: 106,
+    name: "Funko POP! Trading Cards: NBA Panini Prizm – LeBron James (Los Angeles Lakers) #02",
+    category: "Funkos",
+    subcategory: "NBA / Deportes",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/pop-trading-card-lebron-james-1.png",
+      "img/pop-trading-card-lebron-james-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Trading Cards\nLeBron James #02"),
+    specs: [
+      "Producto original y sellado de fábrica · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Trading Cards · Licencia oficial NBA / Los Angeles Lakers y Panini Prizm · Número de serie: #02",
+      "Incluye estuche protector acrílico/plástico rígido con fondo de tarjeta Panini Prizm de LeBron James (#23) y figura de vinilo sosteniendo un balón de básquetbol sobre base negra"
+    ]
+  },
+  {
+    id: "funko-pop-disney-cinderella-sketch-1523",
+    order: 107,
+    name: "Funko POP! Movie Cover: Disney – Cinderella (Sketch) #1523",
+    category: "Funkos",
+    subcategory: "Disney / Clásicos",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/pop-movie-cover-cenicienta-sketch-1.png",
+      "img/pop-movie-cover-cenicienta-sketch-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Disney\nCinderella Sketch #1523"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Movie Cover · Licencia oficial Disney Cinderella · Edición Sketch (acabado blanco y negro estilo boceto) · Número de caja: #1523",
+      "Incluye estuche protector acrílico/plástico rígido con fondo ilustrado de bocetos originales y figura de vinilo de Cenicienta sobre base negra"
+    ]
+  },
+  {
+    id: "funko-pop-games-world-of-warcraft-illidan-1101",
+    order: 108,
+    name: "Funko POP! Games: World of Warcraft – Illidan #1101",
+    category: "Funkos",
+    subcategory: "Videojuegos / Warcraft",
+    language: "Inglés",
+    price: 20,
+    stock: 1,
+    imgs: [
+      "img/pop-illidan-1.png",
+      "img/pop-illidan-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Games\nIllidan #1101"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Games · Licencia oficial World of Warcraft · Número de caja: #1101",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Illidan Stormrage con cuernos, alas, venda en los ojos, tatuajes verdes y sus espadas gemelas verdes"
+    ]
+  },
+  {
+    id: "funko-pop-animation-one-piece-monkey-d-luffy-1771",
+    order: 109,
+    name: "Funko POP! Animation: One Piece – Monkey D. Luffy #1771",
+    category: "Funkos",
+    subcategory: "Anime / One Piece",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/pop-one-piede-monkey-d-luffy-1.png",
+      "img/pop-one-piede-monkey-d-luffy-2.png",
+      "img/pop-one-piede-monkey-d-luffy-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! One Piece\nMonkey D. Luffy #1771"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Animation · Licencia oficial One Piece · Número de caja: #1771",
+      "Figura de vinilo coleccionable (~10 cm de alto) de Monkey D. Luffy con su sombrero de paja, chaleco rojo, sonrisa alegre estirándose la mejilla y sosteniendo un trozo de carne"
+    ]
+  },
+  {
+    id: "funko-pop-deluxe-lights-and-sounds-ig-12-grogu-720",
+    order: 110,
+    name: "Funko POP! Deluxe: Star Wars – Lights and Sounds IG-12 with Grogu (Funko Exclusive) #720",
+    category: "Funkos",
+    subcategory: "Star Wars",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/pop-deluxe-lights-and-soung-ig-12-with-grogu-1.png",
+      "img/pop-deluxe-lights-and-soung-ig-12-with-grogu-2.png",
+      "img/pop-deluxe-lights-and-soung-ig-12-with-grogu-3.png"
+    ],
+    fallback: fallbackImg("Funko POP! Star Wars\nIG-12 with Grogu #720"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Deluxe / Bobblehead · Licencia oficial Star Wars · Funko.com Exclusive · Número de caja: #720",
+      "Edición con luces y sonidos (Lights & Sounds · incluye 2 pilas AAA) de Grogu pilotando a IG-12 sobre base negra con logotipo de Star Wars"
+    ]
+  },
+  {
+    id: "funko-pop-rides-deluxe-tank-girl-with-tank-06",
+    order: 111,
+    name: "Funko POP! Rides Deluxe: Tank Girl – Tank Girl with Tank (2025 Summer Convention Limited Edition) #06",
+    category: "Funkos",
+    subcategory: "Cómics / Retro",
+    language: "Inglés",
+    price: 25,
+    stock: 1,
+    imgs: [
+      "img/pop-rides-deluxe-tank-girl-with-tank-1.png",
+      "img/pop-rides-deluxe-tank-girl-with-tank-2.png"
+    ],
+    fallback: fallbackImg("Funko POP! Rides Deluxe\nTank Girl #06"),
+    specs: [
+      "Producto original y sellado de fábrica en caja con ventana de exhibición · Idioma de empaque: Inglés",
+      "Línea: Funko POP! Rides Deluxe · Licencia oficial Tank Girl · 2025 Summer Convention Limited Edition · Número de caja: #06",
+      "Figura de vinilo coleccionable de tamaño Deluxe con Tank Girl sobre su tanque verde militar con detalles en rojo y blanco"
+    ]
+  },
+  {
+    id: "funko-bitty-pop-bitty-city-funkoville-land-starter-pack",
+    order: 112,
+    name: "Funko Bitty POP! Bitty City – Funkoville Land Starter Pack (2025 Summer Convention Limited Edition)",
+    category: "Funkos",
+    subcategory: "Funkoville / Bitty POP!",
+    language: "Inglés",
+    price: 15,
+    stock: 2,
+    imgs: [
+      "img/pop-bitty-city-funkoville-land-starter-pack-1.png",
+      "img/pop-bitty-city-funkoville-land-starter-pack-2.png",
+      "img/pop-bitty-city-funkoville-land-starter-pack-3.png",
+      "img/pop-bitty-city-funkoville-land-starter-pack-4.png"
+    ],
+    fallback: fallbackImg("Bitty POP! Bitty City\nFunkoville Land Pack"),
+    specs: [
+      "Producto original y sellado de fábrica · Idioma de empaque: Inglés · 2025 Summer Convention Limited Edition",
+      "Línea: Funko Bitty POP! Bitty City · Set inicial Funkoville Land (5 piezas: Mayor Freddy en estuche, City Hall Town, Pin Props y 2x1 Land Tile)",
+      "Ideal para armar y exhibir el diorama urbano de Funkoville en escala Bitty POP!"
+    ]
+  }
+];
+
+function formatPrice(n) {
+  return Number.isInteger(n) ? "$" + n : "$" + n.toFixed(2);
+}
+
+var state = {
+  cat: "Todos",
+  sub: "Todas",
+  search: "",
+  sort: "new"
+};
+var selectedVar = {};
+var cart = JSON.parse(localStorage.getItem("coleccionalo_cart") || "{}");
+
+// Limpiar claves antiguas del carrito si no coinciden con el formato actual
+Object.keys(cart).forEach(function(k) {
+  var parts = k.split("::");
+  var p = PRODUCTS.find(function(x) { return x.id === parts[0]; });
+  if (!p) delete cart[k];
+});
+
+function getActiveVariant(p) {
+  if (!p.variants || !p.variants.length) {
+    return { key: "default", label: "", detail: "", price: p.price, stock: p.stock };
+  }
+  var chosenKey = selectedVar[p.id];
+  var v = p.variants.find(function(x) { return x.key === chosenKey; });
+  if (!v) {
+    v = p.variants.find(function(x) { return x.stock > 0; }) || p.variants[0];
+    selectedVar[p.id] = v.key;
+  }
+  return v;
+}
+
+function getCartKey(p, v) {
+  return p.variants ? p.id + "::" + v.key : p.id;
+}
+
+function selectVariant(id, key, reopenModal) {
+  selectedVar[id] = key;
+  renderGrid();
+  if (reopenModal) openModal(id);
+}
+
+document.getElementById("fab").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hola Coleccionalo, vengo de su catálogo web y quiero hacer una consulta.");
+
+function saveCart() {
+  localStorage.setItem("coleccionalo_cart", JSON.stringify(cart));
+}
+
+function renderTabs() {
+  var tabsEl = document.getElementById("tabs");
+  if (!PRODUCTS.length) { tabsEl.innerHTML = ""; return; }
+
+  var cats = ["Todos"];
+  PRODUCTS.forEach(function(p) {
+    if (cats.indexOf(p.category) === -1) cats.push(p.category);
+  });
+
+  var html = cats.map(function(c) {
+    return '<button class="' + (state.cat === c ? 'on' : '') + '" onclick="setCat(\'' + c + '\')">' + c + '</button>';
+  }).join("");
+
+  if (state.cat !== "Todos") {
+    var subs = ["Todas"];
+    PRODUCTS.forEach(function(p) {
+      if (p.category === state.cat && p.subcategory && subs.indexOf(p.subcategory) === -1) {
+        subs.push(p.subcategory);
+      }
+    });
+    if (subs.length > 1) {
+      html += '<div class="sub">' + subs.map(function(s) {
+        return '<button class="' + (state.sub === s ? 'on' : '') + '" onclick="setSub(\'' + s + '\')">' + s + '</button>';
+      }).join("") + '</div>';
+    }
+  }
+  tabsEl.innerHTML = html;
+}
+
+function setCat(c) { state.cat = c; state.sub = "Todas"; renderTabs(); renderGrid(); }
+function setSub(s) { state.sub = s; renderTabs(); renderGrid(); }
+
+function getStockBadge(stock, cat) {
+  if (stock <= 0) return '<span class="stock-badge stock-zero">Agotado</span>';
+  if (cat === "Preventa") return '<span class="stock-badge stock-last">⏳ PREVENTA (' + stock + ')</span>';
+  if (stock === 1) return '<span class="stock-badge stock-last">⚡ ¡Última disponible!</span>';
+  return '<span class="stock-badge stock-ok">Disponible (' + stock + ')</span>';
+}
+
+function renderGrid() {
+  var grid = document.getElementById("grid");
+  if (!PRODUCTS.length) {
+    grid.innerHTML = '<div class="empty">🚀 Catálogo listo para estrenar.<br>Pronto encontrarás aquí nuestros Funkos, cajas selladas y accesorios.</div>';
+    return;
+  }
+
+  var q = state.search.toLowerCase().trim();
+  var list = PRODUCTS.filter(function(p) {
+    var matchCat = state.cat === "Todos" || p.category === state.cat;
+    var matchSub = state.sub === "Todas" || p.subcategory === state.sub;
+    var varText = p.variants ? p.variants.map(function(v) { return v.label + " " + v.detail; }).join(" ") : "";
+    var haystack = (p.name + " " + p.category + " " + p.subcategory + " " + p.language + " " + varText + " " + p.specs.join(" ")).toLowerCase();
+    var matchSearch = !q || haystack.indexOf(q) !== -1;
+    return matchCat && matchSub && matchSearch;
+  });
+
+  list.sort(function(a, b) {
+    var va = getActiveVariant(a);
+    var vb = getActiveVariant(b);
+    if (state.sort === "asc") return va.price - vb.price;
+    if (state.sort === "desc") return vb.price - va.price;
+    return b.order - a.order;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">No encontramos piezas que coincidan con tu búsqueda. Prueba con otro término o revisa todas las categorías.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(function(p) {
+    var v = getActiveVariant(p);
+    var cKey = getCartKey(p, v);
+    var inCart = cart[cKey] || 0;
+    var maxed = v.stock <= 0 || inCart >= v.stock;
+    var btnText = v.stock <= 0 ? "Agotado" : (inCart >= v.stock ? "En pedido (" + inCart + ")" : "+ Agregar");
+
+    var variantHtml = p.variants ? '<div class="var-pills" onclick="event.stopPropagation()">' + p.variants.map(function(opt) {
+      return '<button type="button" class="var-pill ' + (opt.key === v.key ? 'on' : '') + '" ' + (opt.stock <= 0 ? 'disabled' : '') + ' onclick="selectVariant(\'' + p.id + '\',\'' + opt.key + '\',false)">' +
+        '<b>' + opt.label + '</b>' + formatPrice(opt.price) +
+      '</button>';
+    }).join("") + '</div>' : '';
+
+    return '<article class="card ' + (v.stock <= 0 ? 'sold-out' : '') + '" onclick="openModal(\'' + p.id + '\')">' +
+      '<div class="ph">' + getStockBadge(v.stock, p.category) + '<img src="' + p.imgs[0] + '" alt="' + p.name + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + p.fallback + '\'"></div>' +
+      '<div class="b">' +
+        '<div class="tags">' +
+          '<span class="tag">' + p.subcategory + '</span>' +
+          '<span class="tag p">' + p.language + '</span>' +
+        '</div>' +
+        '<h3>' + p.name + '</h3>' +
+        variantHtml +
+        '<div class="card-foot">' +
+          '<span class="price">' + formatPrice(v.price) + '</span>' +
+          '<button class="btn-add" ' + (maxed ? 'disabled' : '') + ' onclick="event.stopPropagation();addToCart(\'' + p.id + '\')">' + btnText + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+function openModal(id) {
+  var p = PRODUCTS.find(function(x) { return x.id === id; });
+  if (!p) return;
+  var v = getActiveVariant(p);
+  var cKey = getCartKey(p, v);
+  var displayName = p.variants ? p.name + " – " + v.label + " (" + v.detail + ")" : p.name;
+  var freeShipSingle = v.price >= FREE_SHIPPING_MIN;
+  var msg = "Hola Coleccionalo, me interesa esta pieza del catálogo:\n• " + displayName + " (" + formatPrice(v.price) + " USD)" +
+            (freeShipSingle ? "\n\n(Aplica a Envío GRATIS por promoción de diciembre desde $100)" : "\n\n¿Me ayudas con el costo de envío o coordinación de entrega?");
+  var waLink = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  var inCart = cart[cKey] || 0;
+  var maxed = v.stock <= 0 || inCart >= v.stock;
+
+  var thumbs = p.imgs.length > 1 ? '<div class="th">' + p.imgs.map(function(src, i) {
+    return '<img src="' + src + '" class="' + (i === 0 ? 'on' : '') + '" onclick="switchImg(this,\'' + src + '\',\'' + p.fallback + '\')" onerror="this.onerror=null;this.src=\'' + p.fallback + '\'">';
+  }).join("") + '</div>' : '';
+
+  var modalVarsHtml = p.variants ? '<div class="modal-vars">' + p.variants.map(function(opt) {
+    return '<button type="button" class="modal-var-btn ' + (opt.key === v.key ? 'on' : '') + '" ' + (opt.stock <= 0 ? 'disabled' : '') + ' onclick="selectVariant(\'' + p.id + '\',\'' + opt.key + '\',true)">' +
+      '<span class="mv-title">' + opt.label + ' · ' + formatPrice(opt.price) + '</span>' +
+      '<span class="mv-sub">' + opt.detail + ' (' + (opt.stock > 0 ? opt.stock + ' disp.' : 'Agotado') + ')</span>' +
+    '</button>';
+  }).join("") + '</div>' : '';
+
+  document.getElementById("modal").innerHTML =
+    '<button class="x" onclick="closeModal()">×</button>' +
+    '<div>' +
+      '<div class="main" onclick="openZoom(document.getElementById(\'modalMainImg\').src)">' +
+        getStockBadge(v.stock, p.category) +
+        '<img id="modalMainImg" src="' + p.imgs[0] + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + p.fallback + '\'">' +
+        '<span class="zoom-hint">🔍 Clic para ampliar</span>' +
+      '</div>' +
+      thumbs +
+    '</div>' +
+    '<div>' +
+      '<div class="tags">' +
+        '<span class="tag">' + p.category + ' · ' + p.subcategory + '</span>' +
+        '<span class="tag p">' + p.language + '</span>' +
+      '</div>' +
+      '<h2>' + p.name + '</h2>' +
+      modalVarsHtml +
+      '<div class="price" style="font-size:28px;margin:6px 0">' + formatPrice(v.price) + ' <small style="font-size:13px;color:var(--mut);font-weight:400">USD' + (freeShipSingle ? ' · 🎄 Envío GRATIS incluido' : '') + '</small></div>' +
+      '<ul>' + p.specs.map(function(s) { return '<li>' + s + '</li>'; }).join("") + '</ul>' +
+      '<div class="modal-actions">' +
+        '<button class="btn-cart-modal" ' + (maxed ? 'disabled' : '') + ' onclick="addToCart(\'' + p.id + '\');openModal(\'' + p.id + '\')">' +
+          (v.stock <= 0 ? 'Opción Agotada' : (inCart >= v.stock ? '✓ Ya agregaste el máximo disponible (' + inCart + ')' : '🛒 Agregar ' + (p.variants ? v.label.toLowerCase() + ' ' : '') + 'al pedido múltiple')) +
+        '</button>' +
+        (v.stock > 0 ? '<a class="wa" href="' + waLink + '" target="_blank" rel="noopener">💬 Pedir solo esta opción por WhatsApp</a>' : '') +
+      '</div>' +
+    '</div>';
+
+  document.getElementById("ov").classList.add("on");
+}
+
+function closeModal() { document.getElementById("ov").classList.remove("on"); }
+
+function switchImg(el, src, fb) {
+  var mainImg = document.getElementById("modalMainImg");
+  mainImg.onerror = function() { this.onerror = null; this.src = fb; };
+  mainImg.src = src;
+  document.querySelectorAll(".th img").forEach(function(i) { i.classList.remove("on"); });
+  el.classList.add("on");
+}
+
+function openZoom(src) {
+  document.getElementById("zoomImg").src = src;
+  document.getElementById("zoomOv").classList.add("on");
+}
+function closeZoom() { document.getElementById("zoomOv").classList.remove("on"); }
+
+function addToCart(id) {
+  var p = PRODUCTS.find(function(x) { return x.id === id; });
+  if (!p) return;
+  var v = getActiveVariant(p);
+  if (v.stock <= 0) return;
+  var cKey = getCartKey(p, v);
+  var current = cart[cKey] || 0;
+  if (current < v.stock) {
+    cart[cKey] = current + 1;
+    saveCart();
+    updateCartUI();
+    renderGrid();
+  }
+}
+
+function changeQty(cKey, delta) {
+  var parts = cKey.split("::");
+  var p = PRODUCTS.find(function(x) { return x.id === parts[0]; });
+  if (!p) return;
+  var v = p.variants ? p.variants.find(function(x) { return x.key === parts[1]; }) : { stock: p.stock };
+  if (!v) return;
+  var next = (cart[cKey] || 0) + delta;
+  if (next <= 0) delete cart[cKey];
+  else if (next <= v.stock) cart[cKey] = next;
+  saveCart();
+  updateCartUI();
+  renderGrid();
+}
+
+function toggleCart(open) {
+  document.getElementById("cartDrawer").classList.toggle("on", open);
+}
+
+function updateCartUI() {
+  var itemsEl = document.getElementById("cartItems");
+  var countEl = document.getElementById("cartCount");
+  var totalEl = document.getElementById("cartTotal");
+  var waBtn = document.getElementById("checkoutWa");
+  var promoText = document.getElementById("shippingPromoText");
+  var promoFill = document.getElementById("shippingPromoFill");
+  var shipNote = document.getElementById("cartShipNote");
+
+  var keys = Object.keys(cart).filter(function(cKey) {
+    var parts = cKey.split("::");
+    return PRODUCTS.some(function(p) { return p.id === parts[0]; });
+  });
+  var totalQty = 0;
+  var totalUsd = 0;
+  var lines = [];
+
+  if (!keys.length) {
+    itemsEl.innerHTML = '<p style="color:var(--mut);text-align:center;margin-top:40px">Tu lista de pedido está vacía.<br>Agrega Funkos, cajas selladas, sobres o accesorios del catálogo.</p>';
+    countEl.textContent = "0";
+    totalEl.textContent = "$0.00";
+    promoText.innerHTML = 'Agrega <b>$' + FREE_SHIPPING_MIN.toFixed(2) + '</b> para obtener <b>ENVÍO GRATIS</b> (Promo Diciembre).';
+    promoFill.style.width = "0%";
+    shipNote.textContent = "Costo de envío se coordina por WhatsApp (Gratis desde $100).";
+    waBtn.style.pointerEvents = "none";
+    waBtn.style.opacity = ".5";
+    return;
+  }
+
+  itemsEl.innerHTML = keys.map(function(cKey) {
+    var parts = cKey.split("::");
+    var p = PRODUCTS.find(function(x) { return x.id === parts[0]; });
+    var v = p.variants ? p.variants.find(function(x) { return x.key === parts[1]; }) : { label: "", detail: "", price: p.price, stock: p.stock };
+    var qty = cart[cKey];
+    var sub = v.price * qty;
+    totalQty += qty;
+    totalUsd += sub;
+    var labelText = p.variants ? p.name + " [" + v.label + "]" : p.name;
+    lines.push("• " + qty + "x " + labelText + " (" + formatPrice(sub) + ")");
+    return '<div class="c-item">' +
+      '<img src="' + p.imgs[0] + '" alt="' + p.name + '" onerror="this.onerror=null;this.src=\'' + p.fallback + '\'">' +
+      '<div class="c-info"><b>' + p.name + '</b>' + (v.label ? '<small>' + v.label + ' (' + v.detail + ')</small>' : '') + '<span>' + formatPrice(sub) + ' USD</span></div>' +
+      '<div class="c-qty">' +
+        '<button onclick="changeQty(\'' + cKey + '\',-1)">-</button>' +
+        '<span>' + qty + '</span>' +
+        '<button onclick="changeQty(\'' + cKey + '\',1)" ' + (qty >= v.stock ? 'disabled style="opacity:.4"' : '') + '>+</button>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  countEl.textContent = totalQty;
+  totalEl.textContent = "$" + totalUsd.toFixed(2);
+  waBtn.style.pointerEvents = "auto";
+  waBtn.style.opacity = "1";
+
+  var pct = Math.min(100, (totalUsd / FREE_SHIPPING_MIN) * 100);
+  promoFill.style.width = pct + "%";
+
+  var shipStatusMsg = "";
+  if (totalUsd >= FREE_SHIPPING_MIN) {
+    promoText.innerHTML = '🎉 <b style="color:var(--tq)">¡Tienes ENVÍO GRATIS!</b> (Promo Diciembre activa)';
+    shipNote.innerHTML = '<b style="color:var(--tq)">Envío: GRATIS (Promo Diciembre ≥ $100)</b>';
+    shipStatusMsg = "Envío: GRATIS (Promoción de diciembre por compra desde $100 USD)";
+  } else {
+    var missing = FREE_SHIPPING_MIN - totalUsd;
+    promoText.innerHTML = 'Te faltan <b>$' + missing.toFixed(2) + '</b> para <b>ENVÍO GRATIS</b> (Promo Diciembre).';
+    shipNote.textContent = "Costo de envío se coordina en el chat de WhatsApp.";
+    shipStatusMsg = "Envío: Por coordinar en el chat";
+  }
+
+  var fullMsg = "Hola Coleccionalo, quiero hacer el siguiente pedido desde la web:\n\n" +
+                lines.join("\n") +
+                "\n\nSubtotal productos: $" + totalUsd.toFixed(2) + " USD\n" +
+                shipStatusMsg + "\n¿Me confirman disponibilidad y coordinación de entrega?";
+  waBtn.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(fullMsg);
+}
+
+document.getElementById("searchInput").addEventListener("input", function(e) {
+  state.search = e.target.value;
+  renderGrid();
+});
+document.getElementById("sortSelect").addEventListener("change", function(e) {
+  state.sort = e.target.value;
+  renderGrid();
+});
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") { closeZoom(); closeModal(); toggleCart(false); }
+});
+
+renderTabs();
+renderGrid();
+updateCartUI();
+</script>
+</body>
+</html>
